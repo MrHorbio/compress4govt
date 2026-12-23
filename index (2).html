@@ -1,0 +1,2176 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Govt Job Photo Compressor + PDF ↔ JPG Converter | Compress4Gov</title>
+<meta name="description" content="Free photo, signature, PDF toolkit for government job applications. Compress photos with custom DPI, pixels or target size, plus PDF to JPG, JPG to PDF, PNG/WebP conversion. 100% private.">
+<meta name="keywords" content="govt job photo compressor, signature compressor, pdf to jpg, jpg to pdf, resize image, 200 DPI, 300 DPI, SSC, UPSC, IBPS, RRB">
+<meta name="robots" content="index, follow">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📄</text></svg>">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:system-ui,'Segoe UI',Roboto,'Helvetica Neue',sans-serif}
+html{scroll-behavior:smooth}
+body{background:linear-gradient(145deg,#f7f9fc 0%,#e9eef4 100%);min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:1.5rem;overflow-x:hidden}
+
+@keyframes cardFadeIn{from{opacity:0;transform:translateY(20px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes fadeInUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes slideDown{from{opacity:0;max-height:0;transform:translateY(-8px)}to{opacity:1;max-height:2000px;transform:translateY(0)}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+@keyframes pulseGlow{0%,100%{box-shadow:0 0 0 0 rgba(37,99,235,.5),0 10px 18px -8px #0b2b4a70}50%{box-shadow:0 0 0 12px rgba(37,99,235,0),0 10px 18px -8px #0b2b4a70}}
+@keyframes spin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+@keyframes successPop{0%{transform:scale(.5);opacity:0}60%{transform:scale(1.15);opacity:1}100%{transform:scale(1);opacity:1}}
+@keyframes checkDraw{from{stroke-dashoffset:30}to{stroke-dashoffset:0}}
+@keyframes bounceIn{0%{transform:scale(.3);opacity:0}50%{transform:scale(1.05)}70%{transform:scale(.95)}100%{transform:scale(1);opacity:1}}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+@keyframes confettiFall{0%{transform:translateY(-10px) rotate(0);opacity:1}100%{transform:translateY(80px) rotate(360deg);opacity:0}}
+@keyframes shimmer{0%{background-position:-400px 0}100%{background-position:400px 0}}
+@keyframes previewPop{0%{opacity:0;transform:scale(.9)}100%{opacity:1;transform:scale(1)}}
+@keyframes floatArrow{0%,100%{transform:translateX(0)}50%{transform:translateX(4px)}}
+
+.card{background:rgba(255,255,255,.95);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:2rem;box-shadow:0 25px 40px -12px rgba(0,20,40,.35),0 2px 10px 0 rgba(0,0,0,.05);padding:2rem 2.2rem;max-width:920px;width:100%;border:1px solid rgba(255,255,255,.6);animation:cardFadeIn .6s cubic-bezier(.22,1,.36,1) both}
+h1{font-size:1.85rem;font-weight:700;letter-spacing:-.02em;color:#0b2b4a;display:flex;align-items:center;gap:.6rem;margin-bottom:.35rem;flex-wrap:wrap;line-height:1.25}
+.badge{background:#d0e2ff;color:#0a3d6e;font-size:.72rem;font-weight:600;padding:.25rem .8rem;border-radius:30px;text-transform:uppercase;letter-spacing:.3px}
+.subhead{color:#2c5779;font-size:.92rem;margin-bottom:1.2rem;border-left:4px solid #3b82f6;padding-left:1rem;background:#f0f7ff;border-radius:0 12px 12px 0;line-height:1.4}
+
+.trust-banner{background:linear-gradient(135deg,#e6f7ee 0%,#d5f0e3 100%);border:1.5px solid #7ec8a4;border-radius:1.2rem;padding:1rem 1.3rem;margin-bottom:1.5rem;display:flex;align-items:center;gap:.9rem;box-shadow:0 4px 12px rgba(46,125,50,.08)}
+.trust-icon{font-size:2rem;line-height:1;flex-shrink:0;animation:pulse 2.5s ease-in-out infinite}
+.trust-text strong{display:block;color:#1b5e20;font-size:1rem;font-weight:700;margin-bottom:.15rem}
+.trust-text span{color:#2e6b4a;font-size:.82rem;line-height:1.4;display:block}
+
+/* TABS */
+.tabs{display:flex;gap:.35rem;background:#eaf2fc;padding:.4rem;border-radius:40px;margin-bottom:1.5rem;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:1 0 auto;white-space:nowrap;border:none;background:transparent;padding:.65rem 1rem;border-radius:30px;font-size:.82rem;font-weight:600;color:#38658b;cursor:pointer;transition:all .25s;font-family:inherit}
+.tab:hover{color:#0b2b4a;background:#dbe9fa}
+.tab.active{background:#0b2b4a;color:#fff;box-shadow:0 6px 14px -6px #0b2b4a}
+
+.tool-panel{display:none}
+.tool-panel.active{display:block;animation:fadeInUp .4s cubic-bezier(.22,1,.36,1) both}
+.panel-title{font-size:1.15rem;font-weight:700;color:#0b2b4a;margin-bottom:.3rem;display:flex;align-items:center;gap:.5rem;line-height:1.3}
+.panel-sub{font-size:.84rem;color:#2c5779;line-height:1.55;margin-bottom:1.2rem}
+
+/* UPLOAD */
+.upload-area{background:#fff;border:2px dashed #b8d0e7;border-radius:1.5rem;padding:1.6rem 1.4rem;text-align:center;cursor:pointer;transition:all .3s;margin-bottom:1.2rem;position:relative;overflow:hidden}
+.upload-area:hover{border-color:#2563eb;background:#f5faff;transform:translateY(-2px);box-shadow:0 12px 24px -10px rgba(37,99,235,.25)}
+.upload-area.drag-active{border-color:#2563eb;background:#e3f0ff;transform:scale(1.02)}
+.upload-area.file-selected{border-color:#22c55e;background:#f0fdf4;animation:bounceIn .5s cubic-bezier(.34,1.56,.64,1)}
+.upload-area input{display:none}
+.upload-icon{font-size:2.6rem;display:block;margin-bottom:.5rem;color:#1d4ed8;transition:transform .3s}
+.upload-area:hover .upload-icon{transform:translateY(-4px) scale(1.1)}
+.upload-text{font-weight:500;color:#1e3a5f;font-size:.95rem}
+.upload-hint{font-size:.78rem;color:#628ab0;margin-top:.4rem}
+
+.file-info{background:#eef6ff;border-radius:1.2rem;padding:.9rem 1.2rem;display:none;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.6rem;margin-bottom:1.2rem;font-size:.88rem;border:1px solid #c7ddf5}
+.file-info.visible{display:flex;animation:slideDown .4s cubic-bezier(.22,1,.36,1)}
+.file-name{font-weight:600;color:#0a2942;word-break:break-word;max-width:65%}
+.file-size{background:#fff;padding:.2rem .8rem;border-radius:20px;font-weight:500;color:#075985;font-size:.78rem;border:1px solid #b8d3ee}
+
+/* PREVIEW */
+.preview-section{display:none;background:linear-gradient(135deg,#f8fbff 0%,#eef6ff 100%);border:1px solid #c7ddf5;border-radius:1.5rem;padding:1.2rem;margin-bottom:1.2rem}
+.preview-section.visible{display:block;animation:slideDown .5s cubic-bezier(.22,1,.36,1)}
+.preview-title{font-size:.72rem;text-transform:uppercase;letter-spacing:.5px;font-weight:700;color:#38658b;margin-bottom:.9rem;display:flex;align-items:center;gap:.4rem}
+.preview-title::before{content:"👁️";font-size:.9rem}
+.preview-grid{display:grid;grid-template-columns:1fr auto 1fr;gap:.9rem;align-items:center}
+.preview-box{background:#fff;border:1px solid #dde7f0;border-radius:1rem;padding:.8rem;text-align:center;transition:all .3s;overflow:hidden}
+.preview-box:hover{transform:translateY(-2px);box-shadow:0 8px 16px -8px rgba(37,99,235,.2);border-color:#b8d3ee}
+.preview-box.compressed{border-color:#b7dfce;background:#f8fffb}
+.preview-label{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.4px;margin-bottom:.5rem;display:flex;align-items:center;justify-content:center;gap:.3rem}
+.preview-label.original{color:#4a7095}
+.preview-label.new{color:#0f5c3f}
+.preview-img-wrap{width:100%;height:130px;display:flex;align-items:center;justify-content:center;background:repeating-conic-gradient(#eef3f9 0% 25%,#fff 0% 50%) 50%/16px 16px;border-radius:8px;overflow:hidden;position:relative}
+.preview-img-wrap img{max-width:100%;max-height:100%;object-fit:contain;display:block;animation:previewPop .4s cubic-bezier(.34,1.56,.64,1)}
+.preview-meta{margin-top:.6rem;font-size:.72rem;color:#4a7095;line-height:1.4}
+.preview-meta .size-line{font-weight:600;color:#1e4a72;display:block;margin-bottom:.15rem}
+.preview-meta .dim-line{color:#6b8dab;display:block;font-size:.68rem}
+.preview-arrow{font-size:1.6rem;color:#90b4dd;animation:floatArrow 1.5s ease-in-out infinite;user-select:none}
+.preview-badge{display:inline-block;padding:.15rem .5rem;border-radius:20px;font-size:.62rem;font-weight:700;margin-top:.4rem;letter-spacing:.3px}
+.preview-badge.saved{background:#d5f0e3;color:#0f5c3f}
+.preview-badge.grew{background:#fef3c7;color:#92400e}
+.preview-badge.optimal{background:#d0e2ff;color:#0a3d6e}
+
+/* SETTINGS */
+.settings-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem;margin:1.3rem 0 1.5rem}
+.setting-group{background:#ffffffd6;border-radius:1.2rem;padding:1rem 1.2rem;border:1px solid #dde7f0;box-shadow:0 2px 6px rgba(0,0,0,.02);transition:all .3s}
+.setting-group:hover{border-color:#b8d3ee;box-shadow:0 6px 16px -6px rgba(37,99,235,.12)}
+.setting-group label{display:block;font-size:.74rem;text-transform:uppercase;letter-spacing:.4px;font-weight:600;color:#38658b;margin-bottom:.5rem}
+.setting-group input[type="number"],.setting-group input[type="text"],.setting-group select{width:100%;padding:.7rem .9rem;border:1px solid #cbdae8;border-radius:12px;font-size:.95rem;font-weight:500;color:#0c2d4b;background:#fff;outline:none;transition:all .2s;font-family:inherit}
+.setting-group input:focus,.setting-group select:focus{border-color:#2563eb;box-shadow:0 0 0 3px rgba(37,99,235,.15)}
+.setting-group input[type="range"]{width:100%}
+.setting-group small{display:block;margin-top:.4rem;font-size:.7rem;color:#6b8dab}
+.full-width{grid-column:span 2}
+.range-labels{display:flex;justify-content:space-between;font-size:.7rem;color:#5580a3;margin-top:.25rem}
+
+.preset-buttons{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.5rem}
+.preset-btn{background:#eef6ff;border:1px solid #c2d6ec;border-radius:30px;padding:.3rem .8rem;font-size:.74rem;font-weight:600;color:#1e4a72;cursor:pointer;transition:all .2s;font-family:inherit}
+.preset-btn:hover{background:#d0e2ff;border-color:#90b4dd;transform:translateY(-1px)}
+.preset-btn.active{background:#0b2b4a;color:#fff;border-color:#0b2b4a}
+
+.radio-group{display:flex;gap:1rem;margin-top:.3rem;flex-wrap:wrap}
+.radio-option{display:flex;align-items:center;gap:.4rem;background:#f2f8ff;padding:.35rem 1rem .35rem .8rem;border-radius:40px;border:1px solid #d2e2f5;cursor:pointer;font-size:.85rem;font-weight:500;color:#1e4a72;transition:all .25s}
+.radio-option:hover{background:#e3f0ff;border-color:#90b4dd}
+.radio-option input[type="radio"]{accent-color:#1d4ed8;width:16px;height:16px;margin:0}
+
+/* BUTTONS */
+.action-buttons{display:flex;gap:1rem;margin-top:.5rem}
+.btn{flex:1;padding:1rem 1.5rem;border-radius:40px;font-weight:600;font-size:1rem;border:none;cursor:pointer;transition:all .3s cubic-bezier(.34,1.56,.64,1);display:inline-flex;align-items:center;justify-content:center;gap:.5rem;position:relative;overflow:hidden;user-select:none;font-family:inherit}
+.btn-primary{background:linear-gradient(135deg,#0b2b4a 0%,#123f64 100%);color:#fff;box-shadow:0 10px 18px -8px #0b2b4a70}
+.btn-primary:hover:not(:disabled){transform:translateY(-3px) scale(1.02);box-shadow:0 20px 28px -12px #0b2b4a90}
+.btn-primary:disabled{background:#a0b8cf;box-shadow:none;cursor:not-allowed;opacity:.7}
+.btn-primary.processing{animation:pulseGlow 1.5s ease-in-out infinite;cursor:wait}
+.btn-primary.processing::after{content:"";display:inline-block;width:16px;height:16px;margin-left:8px;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:spin .8s linear infinite}
+.btn-primary.success{background:linear-gradient(135deg,#16a34a 0%,#22c55e 100%);animation:successPop .5s cubic-bezier(.34,1.56,.64,1)}
+.btn-primary.success::after{content:"✓";font-size:1.1rem;margin-left:6px}
+.btn-primary.error{background:linear-gradient(135deg,#dc2626 0%,#ef4444 100%);animation:shake .4s ease-in-out}
+.btn-secondary{background:#fff;color:#0b2b4a;border:1.5px solid #c2d6ec}
+.btn-secondary:hover{background:#e6f0fd;border-color:#90b4dd;transform:translateY(-2px)}
+.btn-secondary:disabled{opacity:.55;cursor:not-allowed;transform:none}
+
+/* PROGRESS */
+.progress-section{margin-top:1.4rem;background:#eaf2fc;border-radius:30px;padding:.3rem;display:none}
+.progress-section.visible{display:block;animation:slideDown .4s cubic-bezier(.22,1,.36,1)}
+.progress-bar{height:10px;background:#b7d1f0;border-radius:30px;overflow:hidden}
+.progress-fill{width:0%;height:100%;background:linear-gradient(90deg,#1e6bc7,#3b9eff,#1e6bc7);background-size:200% 100%;border-radius:30px;transition:width .3s;animation:shimmer 1.5s linear infinite}
+.status-message{font-size:.84rem;text-align:center;margin-top:.6rem;color:#1f4e7a;font-weight:500;min-height:1.4rem}
+
+/* DOWNLOAD */
+.download-area{margin-top:1.4rem;display:none;background:linear-gradient(135deg,#e1f0e9 0%,#d5f0e3 100%);border-radius:1.5rem;padding:1.4rem;text-align:center;border:1px solid #b7dfce;position:relative;overflow:hidden}
+.download-area.visible{display:block;animation:bounceIn .6s cubic-bezier(.34,1.56,.64,1)}
+.download-area .success-check{display:inline-block;width:50px;height:50px;margin-bottom:.5rem}
+.download-area .success-check circle{stroke:#22c55e;stroke-width:3;fill:none;stroke-dasharray:166;stroke-dashoffset:166;animation:checkDraw .6s .2s ease forwards}
+.download-area .success-check path{stroke:#22c55e;stroke-width:4;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:48;stroke-dashoffset:48;animation:checkDraw .5s .7s ease forwards}
+.download-link{display:inline-block;background:linear-gradient(135deg,#0f5c3f 0%,#187a53 100%);color:#fff;text-decoration:none;padding:.9rem 2rem;border-radius:40px;font-weight:600;box-shadow:0 8px 14px -6px #0f5c3f;transition:all .3s;margin-top:.6rem;border:none;cursor:pointer;font-family:inherit;font-size:.95rem}
+.download-link:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 14px 22px -8px #0f5c3f}
+.confetti{position:absolute;width:8px;height:8px;background:#22c55e;animation:confettiFall 1.2s ease-out forwards;pointer-events:none;border-radius:2px}
+
+/* RESULTS */
+.results-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:1rem;margin-top:1.3rem}
+.result-card{background:#fff;border:1px solid #dde7f0;border-radius:1rem;padding:.7rem;text-align:center;transition:all .3s;animation:fadeInUp .4s both}
+.result-card:hover{transform:translateY(-3px);box-shadow:0 12px 20px -10px rgba(37,99,235,.25);border-color:#b8d3ee}
+.result-card img{width:100%;height:120px;object-fit:contain;border-radius:8px;background:repeating-conic-gradient(#eef3f9 0% 25%,#fff 0% 50%) 50%/14px 14px;display:block}
+.result-card .r-title{font-size:.72rem;font-weight:700;color:#0b2b4a;margin-top:.5rem;word-break:break-word}
+.result-card .r-meta{font-size:.65rem;color:#6b8dab;margin:.2rem 0 .5rem;line-height:1.4}
+.result-card a{display:inline-block;font-size:.72rem;font-weight:600;color:#fff;background:#0f5c3f;padding:.35rem .9rem;border-radius:20px;text-decoration:none;transition:all .25s}
+.result-card a:hover{background:#187a53;transform:translateY(-1px)}
+
+/* THUMB LIST */
+.thumb-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:.8rem;margin:1rem 0 1.2rem}
+.thumb-item{position:relative;background:#fff;border:1px solid #dde7f0;border-radius:.9rem;padding:.5rem;text-align:center;animation:fadeInUp .35s both}
+.thumb-item img{width:100%;height:78px;object-fit:contain;border-radius:6px;background:#f4f8fd;display:block}
+.thumb-item .t-name{font-size:.62rem;color:#4a7095;margin-top:.35rem;word-break:break-all;line-height:1.3;height:2.6em;overflow:hidden}
+.thumb-item .t-actions{display:flex;justify-content:center;gap:.25rem;margin-top:.35rem}
+.thumb-item button{border:none;background:#eef6ff;color:#1e4a72;border-radius:6px;width:24px;height:24px;font-size:.72rem;cursor:pointer;transition:all .2s;font-family:inherit;line-height:1}
+.thumb-item button:hover{background:#d0e2ff}
+.thumb-item button.del:hover{background:#fee2e2;color:#b91c1c}
+.thumb-item button:disabled{opacity:.35;cursor:not-allowed}
+.thumb-item .t-index{position:absolute;top:-7px;left:-7px;background:#0b2b4a;color:#fff;font-size:.6rem;font-weight:700;width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+
+.empty-note{font-size:.8rem;color:#6b8dab;text-align:center;padding:1rem;background:#f8fbff;border:1px dashed #c7ddf5;border-radius:1rem;grid-column:1/-1}
+
+/* CONTENT */
+.content-section{margin-top:2rem;padding-top:1.5rem;border-top:1px solid #cbdae8}
+.content-section h2{font-size:1.15rem;font-weight:700;color:#0b2b4a;margin-bottom:.9rem;display:flex;align-items:center;gap:.5rem;line-height:1.3}
+.content-section h3{font-size:.98rem;font-weight:600;color:#1e4a72;margin:1rem 0 .4rem}
+.content-section p{font-size:.87rem;color:#2c5779;line-height:1.7;margin-bottom:.8rem}
+.content-section ul,.content-section ol{margin:.5rem 0 1rem 1.4rem;font-size:.87rem;color:#2c5779;line-height:1.7}
+.content-section li{margin-bottom:.35rem}
+.content-section strong{color:#0b2b4a}
+
+.req-table{width:100%;border-collapse:collapse;margin:1rem 0 1.2rem;font-size:.8rem;border-radius:12px;overflow:hidden}
+.req-table th{background:#0b2b4a;color:#fff;padding:.7rem .8rem;text-align:left;font-weight:600;font-size:.75rem;text-transform:uppercase}
+.req-table td{padding:.65rem .8rem;border-bottom:1px solid #e6eef7;color:#1e4a72;background:#fff}
+.req-table tr:nth-child(even) td{background:#f8fbff}
+
+.security-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;margin-top:.8rem}
+.security-item{background:#f8fbff;border:1px solid #dde7f0;border-radius:1rem;padding:.9rem .8rem;text-align:center;transition:all .3s}
+.security-item:hover{transform:translateY(-4px);box-shadow:0 12px 20px -10px rgba(37,99,235,.2)}
+.security-item .icon{font-size:1.5rem;display:block;margin-bottom:.4rem}
+.security-item .label{font-size:.72rem;font-weight:600;color:#1e4a72}
+.security-item .desc{font-size:.65rem;color:#6b8dab;margin-top:.25rem}
+
+.faq-item{background:#fff;border:1px solid #dde7f0;border-radius:1rem;padding:.9rem 1.2rem;margin-bottom:.7rem;transition:box-shadow .3s}
+.faq-item:hover{box-shadow:0 6px 16px -6px rgba(37,99,235,.15)}
+.faq-item summary{font-weight:600;color:#0b2b4a;font-size:.88rem;cursor:pointer;list-style:none;display:flex;align-items:center;gap:.5rem;line-height:1.4}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary::before{content:"▸";color:#2563eb;font-weight:700;transition:transform .3s;display:inline-block;flex-shrink:0}
+.faq-item[open] summary::before{transform:rotate(90deg)}
+.faq-item p{margin-top:.7rem;margin-left:1.3rem;font-size:.82rem;color:#2c5779;line-height:1.65}
+
+.author-box{background:#f0f7ff;border:1px solid #c7ddf5;border-radius:1rem;padding:1rem 1.2rem;margin-top:1.2rem;display:flex;align-items:center;gap:.9rem}
+.author-avatar{width:48px;height:48px;border-radius:50%;background:#0b2b4a;color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.4rem;flex-shrink:0}
+.author-name{font-weight:700;color:#0b2b4a;font-size:.88rem;margin-bottom:.15rem}
+.author-bio{font-size:.75rem;color:#4a7095;line-height:1.5}
+
+.footer-note{margin-top:1.8rem;font-size:.7rem;color:#5e7f9b;text-align:center;border-top:1px solid #cbdae8;padding-top:1rem;line-height:1.7}
+.footer-note a{color:#2563eb;text-decoration:none}
+.footer-note a:hover{text-decoration:underline}
+
+@media (max-width:550px){
+.card{padding:1.5rem}
+.settings-grid{grid-template-columns:1fr}
+.full-width{grid-column:span 1}
+h1{font-size:1.45rem}
+.security-grid{grid-template-columns:1fr}
+.preview-grid{grid-template-columns:1fr}
+.preview-arrow{transform:rotate(90deg);animation:none}
+.preview-img-wrap{height:110px}
+.tab{font-size:.74rem;padding:.6rem .75rem}
+.results-grid{grid-template-columns:repeat(auto-fill,minmax(125px,1fr))}
+.thumb-list{grid-template-columns:repeat(auto-fill,minmax(96px,1fr))}
+.action-buttons{flex-direction:column}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<main class="card">
+<header>
+<h1>📄 Compress4Gov <span class="badge">Compress · DPI · PDF ↔ JPG</span></h1>
+<p class="subhead">Compress photo / signature with <strong>exact DPI</strong>, <strong>pixels</strong> or <strong>target size</strong> · convert <strong>PDF → JPG</strong> &amp; <strong>JPG → PDF</strong> · 100% private</p>
+</header>
+
+<div class="trust-banner">
+<div class="trust-icon">🔒</div>
+<div class="trust-text">
+<strong>100% Private — Your files never leave your device</strong>
+<span>No uploads. No server. No storage. Everything is processed locally in your browser.</span>
+</div>
+</div>
+
+<nav class="tabs" role="tablist">
+<button class="tab active" data-tab="compress" role="tab">📄 Photo &amp; Signature</button>
+<button class="tab" data-tab="pdf2jpg" role="tab">📕 PDF → JPG</button>
+<button class="tab" data-tab="pdfcompress" role="tab">🗜️ PDF Compressor</button>
+<button class="tab" data-tab="jpg2pdf" role="tab">🖼️ JPG → PDF</button>
+<button class="tab" data-tab="convert" role="tab">🔄 Image Converter</button>
+</nav>
+
+<!-- ===================== PANEL 1: COMPRESSOR ===================== -->
+<div class="tool-panel active" id="panel-compress">
+
+<div class="upload-area" id="uploadArea" role="button" tabindex="0">
+<input type="file" id="fileInput" accept="image/*">
+<span class="upload-icon">📎</span>
+<div class="upload-text">Click or drag &amp; drop your photo / signature</div>
+<div class="upload-hint">JPEG, PNG, WebP · max 20MB · processed locally</div>
+</div>
+
+<div class="file-info" id="fileInfo">
+<span class="file-name" id="fileName">—</span>
+<span class="file-size" id="fileSize">0 KB</span>
+</div>
+
+<div class="preview-section" id="previewSection">
+<div class="preview-title">Live preview — original vs. compressed</div>
+<div class="preview-grid">
+<div class="preview-box original">
+<div class="preview-label original">📷 Original</div>
+<div class="preview-img-wrap"><img id="previewOriginalImg" alt="Original"></div>
+<div class="preview-meta">
+<span class="size-line" id="previewOriginalSize">— KB</span>
+<span class="dim-line" id="previewOriginalDim">— × — px</span>
+</div>
+</div>
+<div class="preview-arrow">→</div>
+<div class="preview-box compressed">
+<div class="preview-label new">✨ Compressed</div>
+<div class="preview-img-wrap">
+<img id="previewCompressedImg" alt="Compressed" style="display:none">
+<span id="previewCompressedPlaceholder" style="color:#90b4dd;font-size:.75rem;padding:.5rem;text-align:center">Click Compress to see result</span>
+</div>
+<div class="preview-meta">
+<span class="size-line" id="previewCompressedSize">— KB</span>
+<span class="dim-line" id="previewCompressedDim">— × — px</span>
+<span id="previewCompressedBadge"></span>
+</div>
+</div>
+</div>
+</div>
+
+<div class="settings-grid">
+<div class="setting-group">
+<label for="dpiInput">📐 DPI (dots per inch)</label>
+<input type="number" id="dpiInput" value="300" min="50" max="1200" step="10">
+<small>SSC signature often asks 300 DPI</small>
+</div>
+<div class="setting-group">
+<label>📏 Resolution mode</label>
+<div class="radio-group">
+<label class="radio-option"><input type="radio" name="resMode" value="pixel" checked> Pixels</label>
+<label class="radio-option"><input type="radio" name="resMode" value="size"> Target size (KB)</label>
+</div>
+</div>
+
+<div class="setting-group" id="pixelGroup">
+<label for="widthInput">🖼️ Width × Height (pixels)</label>
+<div style="display:flex;gap:.6rem;align-items:center">
+<input type="number" id="widthInput" placeholder="Width" value="709" min="10" max="5000" style="flex:1">
+<span style="font-weight:600;color:#3b6a97">×</span>
+<input type="number" id="heightInput" placeholder="Height" value="236" min="10" max="5000" style="flex:1">
+</div>
+<small>e.g. 6cm × 2cm at 300 DPI ≈ 709 × 236 px</small>
+</div>
+
+<div class="setting-group" id="sizeGroup" style="display:none">
+<label for="targetSizeInput">📦 Target file size (KB)</label>
+<input type="number" id="targetSizeInput" value="20" min="1" max="10240">
+<small>We aim for 95–100% of this target</small>
+</div>
+
+<div class="setting-group full-width" id="qualityGroup">
+<label for="qualitySlider">⚙️ Compression quality</label>
+<input type="range" id="qualitySlider" min="0.1" max="1" value="0.7" step="0.05">
+<div class="range-labels"><span>Smaller file</span><span id="qualityValue">70%</span><span>Better quality</span></div>
+</div>
+
+<div class="setting-group full-width">
+<label>⚡ Quick presets</label>
+<div class="preset-buttons" id="presetButtons">
+<button class="preset-btn" data-dpi="300" data-width="709" data-height="236" data-size="20">SSC Signature (300 DPI, 709×236, 10-20KB)</button>
+<button class="preset-btn" data-dpi="200" data-width="800" data-height="600" data-size="50">SSC Photo (200 DPI, 800×600)</button>
+<button class="preset-btn" data-dpi="200" data-width="100" data-height="120" data-size="20">SSC Photo (100×120)</button>
+<button class="preset-btn" data-dpi="300" data-width="350" data-height="350" data-size="50">UPSC Photo (350×350)</button>
+<button class="preset-btn" data-dpi="200" data-width="200" data-height="230" data-size="30">IBPS Photo (200×230)</button>
+<button class="preset-btn" data-dpi="200" data-width="320" data-height="240" data-size="25">RRB Photo (320×240)</button>
+<button class="preset-btn" data-dpi="200" data-width="150" data-height="200" data-size="40">State PSC (150×200)</button>
+<button class="preset-btn" data-dpi="300" data-width="600" data-height="200" data-size="30">Signature (6cm×2cm, 300 DPI)</button>
+</div>
+<small style="margin-top:.5rem;display:block">Click to load typical requirements. Always verify with your official notification.</small>
+</div>
+</div>
+
+<div class="action-buttons">
+<button class="btn btn-primary" id="compressBtn" disabled>✨ Compress &amp; Resize</button>
+<button class="btn btn-secondary" id="resetBtn">⟲ Reset</button>
+</div>
+
+<div class="progress-section" id="progressSection">
+<div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+<div class="status-message" id="statusMessage">Processing…</div>
+</div>
+
+<div class="download-area" id="downloadArea">
+<svg class="success-check" viewBox="0 0 60 60"><circle cx="30" cy="30" r="26"/><path d="M18 30 L27 39 L43 22"/></svg>
+<div style="font-weight:600;color:#0f5c3f;margin-bottom:.3rem">Your file is ready</div>
+<div style="font-size:.8rem;color:#2c6b4e;margin-bottom:.8rem" id="downloadDetails"></div>
+<a class="download-link" id="downloadLink" download>⬇ Download compressed file</a>
+</div>
+</div>
+
+<!-- ===================== PANEL 2: PDF → JPG ===================== -->
+<div class="tool-panel" id="panel-pdf2jpg">
+<h2 class="panel-title">📕 PDF → JPG / PNG</h2>
+<p class="panel-sub">Turn every page of a PDF into a high-quality image. Pick DPI, format and quality — download pages individually or all together as a ZIP.</p>
+
+<div class="upload-area" id="pdfUploadArea" role="button" tabindex="0">
+<input type="file" id="pdfInput" accept="application/pdf,.pdf">
+<span class="upload-icon">📕</span>
+<div class="upload-text">Click or drag &amp; drop your PDF file</div>
+<div class="upload-hint">PDF only · max 50 MB · converted locally, never uploaded</div>
+</div>
+
+<div class="file-info" id="pdfFileInfo">
+<span class="file-name" id="pdfFileName">—</span>
+<span class="file-size" id="pdfFileSize">0 KB</span>
+</div>
+
+<div class="settings-grid" id="pdfSettings" style="display:none">
+<div class="setting-group">
+<label for="pdfDpiSelect">📐 Output DPI</label>
+<select id="pdfDpiSelect">
+<option value="72">72 DPI — screen / smallest</option>
+<option value="96">96 DPI — web use</option>
+<option value="150" selected>150 DPI — good balance</option>
+<option value="200">200 DPI — govt. form quality</option>
+<option value="300">300 DPI — print quality</option>
+<option value="600">600 DPI — very large files</option>
+</select>
+<small>Higher DPI = sharper but bigger</small>
+</div>
+
+<div class="setting-group">
+<label>🖼️ Output format</label>
+<div class="radio-group">
+<label class="radio-option"><input type="radio" name="pdfFmt" value="image/jpeg" checked> JPG</label>
+<label class="radio-option"><input type="radio" name="pdfFmt" value="image/png"> PNG</label>
+</div>
+</div>
+
+<div class="setting-group">
+<label for="pdfPagesInput">📄 Pages to convert</label>
+<input type="text" id="pdfPagesInput" placeholder="Blank = all pages">
+<small>Examples: <strong>1-3</strong> or <strong>1,4,7-9</strong></small>
+</div>
+
+<div class="setting-group">
+<label for="pdfQualitySlider">⚙️ JPG quality</label>
+<input type="range" id="pdfQualitySlider" min="0.3" max="1" step="0.05" value="0.9">
+<div class="range-labels"><span>Smaller</span><span id="pdfQualityValue">90%</span><span>Sharper</span></div>
+</div>
+</div>
+
+<div class="action-buttons">
+<button class="btn btn-primary" id="pdfConvertBtn" disabled>🔄 Convert PDF to Images</button>
+<button class="btn btn-secondary" id="pdfResetBtn">⟲ Reset</button>
+</div>
+
+<div class="progress-section" id="pdfProgressSection">
+<div class="progress-bar"><div class="progress-fill" id="pdfProgressFill"></div></div>
+<div class="status-message" id="pdfStatusMessage">Processing…</div>
+</div>
+
+<div class="download-area" id="pdfDownloadArea">
+<svg class="success-check" viewBox="0 0 60 60"><circle cx="30" cy="30" r="26"/><path d="M18 30 L27 39 L43 22"/></svg>
+<div style="font-weight:600;color:#0f5c3f;margin-bottom:.3rem">Page images ready</div>
+<div style="font-size:.8rem;color:#2c6b4e;margin-bottom:.8rem" id="pdfDoneDetails"></div>
+<button class="download-link" id="pdfZipBtn" type="button">⬇ Download all as ZIP</button>
+</div>
+
+<div class="results-grid" id="pdfResults"></div>
+</div>
+
+<!-- ===================== PANEL 3: JPG → PDF ===================== -->
+
+<div class="tool-panel" id="panel-pdfcompress">
+  <h2 class="panel-title">🗜️ PDF Compressor</h2>
+  <p class="panel-sub">Reduce PDF file size by optimizing each page. Choose output quality and resolution, compare the result, and download your compressed PDF. Processing happens locally in your browser.</p>
+
+  <div class="upload-area" id="pdfCompressUpload" role="button" tabindex="0">
+    <input type="file" id="pdfCompressInput" accept="application/pdf,.pdf">
+    <span class="upload-icon">📄</span>
+    <div class="upload-text">Click or drag &amp; drop your PDF here</div>
+    <div class="upload-hint">PDF only · max 100 MB · processed locally</div>
+  </div>
+
+  <div class="file-info" id="pdfCompressFileInfo">
+    <span class="file-name" id="pdfCompressFileName"></span>
+    <span class="file-size" id="pdfCompressOriginalSize"></span>
+  </div>
+
+  <div class="settings-grid">
+    <div class="setting-group">
+      <label for="pdfCompressDpi">📐 Output resolution</label>
+      <select id="pdfCompressDpi">
+        <option value="72">72 DPI — smallest file</option>
+        <option value="96">96 DPI — screen</option>
+        <option value="120" selected>120 DPI — balanced</option>
+        <option value="150">150 DPI — clearer text</option>
+        <option value="200">200 DPI — high quality</option>
+        <option value="300">300 DPI — print quality</option>
+      </select>
+      <small>Lower DPI usually creates a smaller PDF.</small>
+    </div>
+    <div class="setting-group">
+      <label for="pdfCompressQuality">⚙️ Image quality <span id="pdfCompressQualityValue">65%</span></label>
+      <input type="range" id="pdfCompressQuality" min="20" max="95" value="65" step="5">
+      <div class="range-labels"><span>Smaller file</span><span>Sharper output</span></div>
+      <small>Controls JPEG quality of rendered pages.</small>
+    </div>
+    <div class="setting-group full-width">
+      <label for="pdfCompressPages">📄 Pages to compress (optional)</label>
+      <input type="text" id="pdfCompressPages" placeholder="Leave blank for all pages, or enter 1-3,5,8-10">
+      <small>Page numbers start at 1. The output contains only the selected pages.</small>
+    </div>
+  </div>
+
+  <div class="action-buttons">
+    <button class="btn btn-primary" id="pdfCompressBtn" disabled>🗜️ Compress PDF</button>
+    <button class="btn btn-secondary" id="pdfCompressReset">⟲ Reset</button>
+  </div>
+
+  <div class="progress-section" id="pdfCompressProgress">
+    <div class="progress-bar"><div class="progress-fill" id="pdfCompressProgressFill"></div></div>
+    <div class="status-message" id="pdfCompressStatus" role="status" aria-live="polite">Preparing…</div>
+  </div>
+
+  <div class="download-area" id="pdfCompressResult">
+    <svg class="success-check" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24"/><path d="M14 27l8 8 16-18"/></svg>
+    <h3 style="color:#0f5c3f;margin-bottom:.5rem">Your compressed PDF is ready!</h3>
+    <p id="pdfCompressStats" style="font-size:.85rem;color:#2e6b4a;line-height:1.6;margin-bottom:.5rem"></p>
+    <a class="download-link" id="pdfCompressDownload" href="#" download="compressed.pdf">⬇ Download compressed PDF</a>
+  </div>
+
+  <p style="font-size:.75rem;color:#6b8dab;line-height:1.6;margin-top:1rem">
+    <strong>Important:</strong> This method converts PDF pages into optimized images and rebuilds the PDF. It can greatly reduce scanned/image-heavy PDFs, but selectable text, links, forms, accessibility data and vector quality may not be preserved. Password-protected PDFs are not supported. Keep your original file.
+  </p>
+</div>
+
+<div class="tool-panel" id="panel-jpg2pdf">
+<h2 class="panel-title">🖼️ JPG / PNG → PDF</h2>
+<p class="panel-sub">Combine one or many images into a single PDF. Reorder pages, choose paper size, orientation and margins, then download.</p>
+
+<div class="upload-area" id="imgPdfUploadArea" role="button" tabindex="0">
+<input type="file" id="imgPdfInput" accept="image/*" multiple>
+<span class="upload-icon">🖼️</span>
+<div class="upload-text">Click or drag &amp; drop one or more images</div>
+<div class="upload-hint">JPG, PNG, WebP · add as many as needed · reorder after adding</div>
+</div>
+
+<div class="thumb-list" id="imgPdfList"></div>
+
+<div class="settings-grid" id="imgPdfSettings" style="display:none">
+<div class="setting-group">
+<label for="pdfPageSize">📄 Page size</label>
+<select id="pdfPageSize">
+<option value="a4" selected>A4 (210 × 297 mm)</option>
+<option value="a5">A5 (148 × 210 mm)</option>
+<option value="letter">Letter (8.5 × 11 in)</option>
+<option value="fit">Fit page to image</option>
+</select>
+</div>
+<div class="setting-group">
+<label for="pdfOrientation">🧭 Orientation</label>
+<select id="pdfOrientation">
+<option value="auto" selected>Auto (follow image)</option>
+<option value="portrait">Portrait</option>
+<option value="landscape">Landscape</option>
+</select>
+</div>
+<div class="setting-group">
+<label for="pdfMargin">📏 Margin</label>
+<select id="pdfMargin">
+<option value="0" selected>None (0 mm)</option>
+<option value="5">Small (5 mm)</option>
+<option value="10">Medium (10 mm)</option>
+<option value="20">Large (20 mm)</option>
+</select>
+</div>
+<div class="setting-group">
+<label for="pdfImgQuality">⚙️ Image quality</label>
+<select id="pdfImgQuality">
+<option value="2400">High — up to 2400 px</option>
+<option value="1600" selected>Balanced — up to 1600 px</option>
+<option value="1000">Small — up to 1000 px</option>
+<option value="0">Original resolution</option>
+</select>
+</div>
+</div>
+
+<div class="action-buttons">
+<button class="btn btn-primary" id="imgPdfBuildBtn" disabled>📄 Create PDF</button>
+<button class="btn btn-secondary" id="imgPdfClearBtn">⟲ Clear all</button>
+</div>
+
+<div class="progress-section" id="imgPdfProgressSection">
+<div class="progress-bar"><div class="progress-fill" id="imgPdfProgressFill"></div></div>
+<div class="status-message" id="imgPdfStatusMessage">Building PDF…</div>
+</div>
+
+<div class="download-area" id="imgPdfDownloadArea">
+<svg class="success-check" viewBox="0 0 60 60"><circle cx="30" cy="30" r="26"/><path d="M18 30 L27 39 L43 22"/></svg>
+<div style="font-weight:600;color:#0f5c3f;margin-bottom:.3rem">Your PDF is ready</div>
+<div style="font-size:.8rem;color:#2c6b4e;margin-bottom:.8rem" id="imgPdfDoneDetails"></div>
+<a class="download-link" id="imgPdfDownloadLink" download>⬇ Download PDF</a>
+</div>
+</div>
+
+<!-- ===================== PANEL 4: IMAGE CONVERTER ===================== -->
+<div class="tool-panel" id="panel-convert">
+<h2 class="panel-title">🔄 Image Format Converter</h2>
+<p class="panel-sub">Convert between <strong>JPG ↔ PNG ↔ WebP</strong> in any direction. Batch convert multiple images, optionally resize, download individually or as ZIP.</p>
+
+<div class="upload-area" id="convUploadArea" role="button" tabindex="0">
+<input type="file" id="convInput" accept="image/*" multiple>
+<span class="upload-icon">🔄</span>
+<div class="upload-text">Click or drag &amp; drop your images</div>
+<div class="upload-hint">JPG, PNG, WebP, GIF, BMP · batch supported · max 20 MB each</div>
+</div>
+
+<div class="file-info" id="convFileInfo">
+<span class="file-name" id="convCount">0 images selected</span>
+<span class="file-size" id="convTotalSize">0 KB</span>
+</div>
+
+<div class="settings-grid" id="convSettings" style="display:none">
+<div class="setting-group">
+<label for="convFormat">🎯 Convert to</label>
+<select id="convFormat">
+<option value="image/jpeg" selected>JPG / JPEG</option>
+<option value="image/png">PNG</option>
+<option value="image/webp">WebP</option>
+</select>
+<small>PNG keeps transparency — JPG fills with white</small>
+</div>
+<div class="setting-group">
+<label for="convMaxDim">📏 Maximum size</label>
+<select id="convMaxDim">
+<option value="0" selected>Keep original dimensions</option>
+<option value="2000">Max 2000 px</option>
+<option value="1200">Max 1200 px</option>
+<option value="800">Max 800 px</option>
+<option value="400">Max 400 px</option>
+</select>
+</div>
+<div class="setting-group full-width">
+<label for="convQuality">⚙️ Quality (JPG / WebP)</label>
+<input type="range" id="convQuality" min="0.3" max="1" step="0.05" value="0.9">
+<div class="range-labels"><span>Smaller</span><span id="convQualityValue">90%</span><span>Sharper</span></div>
+</div>
+</div>
+
+<div class="action-buttons">
+<button class="btn btn-primary" id="convBtn" disabled>🔄 Convert Images</button>
+<button class="btn btn-secondary" id="convClearBtn">⟲ Clear</button>
+</div>
+
+<div class="progress-section" id="convProgressSection">
+<div class="progress-bar"><div class="progress-fill" id="convProgressFill"></div></div>
+<div class="status-message" id="convStatusMessage">Converting…</div>
+</div>
+
+<div class="download-area" id="convDownloadArea">
+<svg class="success-check" viewBox="0 0 60 60"><circle cx="30" cy="30" r="26"/><path d="M18 30 L27 39 L43 22"/></svg>
+<div style="font-weight:600;color:#0f5c3f;margin-bottom:.3rem">Conversion complete</div>
+<div style="font-size:.8rem;color:#2c6b4e;margin-bottom:.8rem" id="convDoneDetails"></div>
+<button class="download-link" id="convZipBtn" type="button">⬇ Download all as ZIP</button>
+</div>
+
+<div class="results-grid" id="convResults"></div>
+</div>
+
+<!-- PRIVACY -->
+<section class="content-section">
+<h2>🛡️ Your privacy is guaranteed</h2>
+<p>Everything happens <strong>inside your own browser</strong> using JavaScript, the HTML5 Canvas API and client-side libraries. Your Aadhaar card, passport photo, signature, marksheets and PDFs are never transmitted, stored, or seen by anyone.</p>
+<div class="security-grid">
+<div class="security-item"><span class="icon">🚫</span><div class="label">No Upload</div><div class="desc">Files never touch a server</div></div>
+<div class="security-item"><span class="icon">💻</span><div class="label">Browser-Only</div><div class="desc">Processing on your device</div></div>
+<div class="security-item"><span class="icon">🧹</span><div class="label">Zero Storage</div><div class="desc">Nothing saved or logged</div></div>
+</div>
+</section>
+
+<!-- REQUIREMENTS TABLE -->
+<section class="content-section">
+<h2>📊 Common photo &amp; signature requirements</h2>
+<p><strong>Always verify with your official notification</strong> — requirements can change.</p>
+<table class="req-table">
+<thead><tr><th>Exam / Portal</th><th>Photo Size</th><th>Photo Dimensions</th><th>Signature Size</th><th>Signature Dimensions</th></tr></thead>
+<tbody>
+<tr><td>SSC CGL / CHSL</td><td>20–50 KB</td><td>100×120 px, 200 DPI</td><td>10–20 KB</td><td>~709×236 px, 300 DPI</td></tr>
+<tr><td>UPSC IAS / IPS</td><td>20–300 KB</td><td>350×350 px min</td><td>20–300 KB</td><td>350×350 px min</td></tr>
+<tr><td>IBPS PO / Clerk</td><td>20–50 KB</td><td>200×230 px</td><td>10–20 KB</td><td>140×60 px</td></tr>
+<tr><td>RRB NTPC / Group D</td><td>15–40 KB</td><td>320×240 px</td><td>10–20 KB</td><td>—</td></tr>
+<tr><td>State PSC (varies)</td><td>20–100 KB</td><td>150×200 px</td><td>10–50 KB</td><td>—</td></tr>
+<tr><td>Indian Army / Navy</td><td>20–50 KB</td><td>Passport size</td><td>10–20 KB</td><td>—</td></tr>
+</tbody>
+</table>
+</section>
+
+<!-- SSC SIGNATURE -->
+<section class="content-section">
+<h2>📝 SSC Signature — specific instructions</h2>
+<ul>
+<li>Allowed image size: <strong>10 KB to 20 KB</strong> in JPEG / JPG format.</li>
+<li>Image dimensions: about <strong>6.0 cm × 2.0 cm</strong> at <strong>300 DPI</strong>.</li>
+<li>Application with <strong>blurred / miniature signature will be rejected</strong>.</li>
+<li>Signature should be <strong>horizontally aligned</strong>.</li>
+</ul>
+<p>Use the preset <strong>"SSC Signature (300 DPI, 709×236, 10-20KB)"</strong> in the first tab to auto-fill these values.</p>
+</section>
+
+<!-- FAQ -->
+<section class="content-section">
+<h2>❓ Frequently Asked Questions</h2>
+
+<details class="faq-item">
+<summary>How do I convert a PDF to JPG?</summary>
+<p>Open the <strong>PDF → JPG</strong> tab, drop your PDF, choose a DPI and output format, then click Convert. Every selected page is rendered into a separate image. The PDF is never uploaded anywhere.</p>
+</details>
+
+<details class="faq-item">
+<summary>How do I convert JPG to PDF?</summary>
+<p>Open the <strong>JPG → PDF</strong> tab, add one or more images, arrange the page order with the arrow buttons, choose page size and margins, then click Create PDF. You'll get a single combined PDF.</p>
+</details>
+
+<details class="faq-item">
+<summary>Can I convert PNG to JPG or WebP?</summary>
+<p>Yes. Use the <strong>Image Converter</strong> tab — it converts in every direction: JPG ↔ PNG, JPG ↔ WebP, PNG ↔ WebP, and also accepts GIF and BMP input. Transparency is filled with white when converting to JPG.</p>
+</details>
+
+<details class="faq-item">
+<summary>Is my photo safe? Do you store my files?</summary>
+<p>Yes, completely safe. All processing happens locally in your browser. Your files are never uploaded to any server, never stored, and never shared.</p>
+</details>
+
+<details class="faq-item">
+<summary>What DPI should I use for government job photos?</summary>
+<p>Most Indian government job portals (SSC, UPSC, IBPS, RRB) require photos at <strong>200 DPI</strong>. Some ask for 300 DPI. Always check your specific notification.</p>
+</details>
+
+<details class="faq-item">
+<summary>How do I reduce my photo to 200 KB or 50 KB?</summary>
+<p>Select the <strong>'Target size'</strong> mode, enter 200 (or 50) in the KB field, and click Compress. The tool automatically adjusts compression quality.</p>
+</details>
+
+<details class="faq-item">
+<summary>Is Compress4Gov really free?</summary>
+<p>Yes, 100% free with no hidden charges, no sign-up, and no watermarks.</p>
+</details>
+</section>
+
+<section class="content-section">
+<h2>👤 About this tool</h2>
+<div class="author-box">
+<div class="author-avatar">📝</div>
+<div>
+<div class="author-name">Compress4Gov Editorial Team</div>
+<div class="author-bio">We build free, privacy-first tools for Indian government job aspirants. Every tool is tested against real SSC, UPSC, IBPS, and RRB forms.</div>
+</div>
+</div>
+<p style="margin-top:.9rem;font-size:.8rem"><strong>Last updated:</strong> January 20, 2025</p>
+</section>
+
+<footer class="footer-note">
+⚡ Meets common govt. job portal requirements · 100% private · no sign-up<br>
+<span style="font-size:.65rem;color:#8099b3">© 2025 Compress4Gov · <a href="#">Privacy Policy</a> · <a href="#">Terms</a> · <a href="#">Contact</a></span>
+</footer>
+</main>
+
+<script>
+/* ===================================================================
+   SHARED HELPERS
+=================================================================== */
+const CDN = {
+  pdfjs:       'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js',
+  pdfjsWorker: 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js',
+  jspdf:       'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js',
+  jszip:       'https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js'
+};
+
+function loadScript(src) {
+  return new Promise((resolve, reject) => {
+    const existing = document.querySelector(`script[data-src="${src}"]`);
+    if (existing) {
+      if (existing.dataset.loaded === 'true') return resolve();
+      existing.addEventListener('load', () => resolve());
+      existing.addEventListener('error', () => reject(new Error('Load failed')));
+      return;
+    }
+    const s = document.createElement('script');
+    s.src = src;
+    s.async = true;
+    s.dataset.src = src;
+    s.onload = () => { s.dataset.loaded = 'true'; resolve(); };
+    s.onerror = () => reject(new Error('Could not load ' + src));
+    document.head.appendChild(s);
+  });
+}
+
+function fmtSize(bytes) {
+  if (bytes < 1024) return bytes + ' B';
+  if (bytes < 1048576) return (bytes / 1024).toFixed(1) + ' KB';
+  return (bytes / 1048576).toFixed(2) + ' MB';
+}
+
+function launchConfetti(container) {
+  const colors = ['#22c55e', '#3b82f6', '#f59e0b', '#ef4444', '#8b5cf6'];
+  for (let i = 0; i < 20; i++) {
+    const c = document.createElement('div');
+    c.className = 'confetti';
+    c.style.left = Math.random() * 100 + '%';
+    c.style.top = '0';
+    c.style.background = colors[Math.floor(Math.random() * colors.length)];
+    c.style.animationDelay = (Math.random() * 0.3) + 's';
+    c.style.animationDuration = (0.9 + Math.random() * 0.6) + 's';
+    container.appendChild(c);
+    setTimeout(() => c.remove(), 2000);
+  }
+}
+
+function wireDropZone(area, input, onFiles) {
+  area.addEventListener('click', () => input.click());
+  area.addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); input.click(); }
+  });
+  area.addEventListener('dragover', e => { e.preventDefault(); area.classList.add('drag-active'); });
+  area.addEventListener('dragleave', () => area.classList.remove('drag-active'));
+  area.addEventListener('drop', e => {
+    e.preventDefault(); e.stopPropagation();
+    area.classList.remove('drag-active');
+    const files = Array.from(e.dataTransfer.files || []);
+    if (files.length) onFiles(files);
+  });
+  input.addEventListener('change', e => {
+    const files = Array.from(e.target.files || []);
+    e.target.value = '';
+    if (files.length) onFiles(files);
+  });
+}
+
+function pulseSuccess(el, ms = 700) {
+  el.classList.add('file-selected');
+  setTimeout(() => el.classList.remove('file-selected'), ms);
+}
+
+function makeResultCard(opts) {
+  const card = document.createElement('div');
+  card.className = 'result-card';
+  const img = document.createElement('img');
+  img.loading = 'lazy';
+  img.alt = opts.title;
+  img.src = opts.previewUrl;
+  const title = document.createElement('div');
+  title.className = 'r-title';
+  title.textContent = opts.title;
+  const meta = document.createElement('div');
+  meta.className = 'r-meta';
+  meta.textContent = opts.meta;
+  const link = document.createElement('a');
+  link.href = opts.downloadUrl;
+  link.download = opts.downloadName;
+  link.textContent = '⬇ Download';
+  card.append(img, title, meta, link);
+  return card;
+}
+
+function loadImageFile(file) {
+  return new Promise((resolve, reject) => {
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => resolve({ img, url });
+    img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('Image load failed')); };
+    img.src = url;
+  });
+}
+
+/* ===================================================================
+   TABS
+=================================================================== */
+(function () {
+  const tabs = document.querySelectorAll('.tab');
+  const panels = document.querySelectorAll('.tool-panel');
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      tabs.forEach(t => { t.classList.remove('active'); t.setAttribute('aria-selected', 'false'); });
+      panels.forEach(p => p.classList.remove('active'));
+      tab.classList.add('active');
+      tab.setAttribute('aria-selected', 'true');
+      const panel = document.getElementById('panel-' + tab.dataset.tab);
+      if (panel) panel.classList.add('active');
+    });
+  });
+})();
+
+/* ===================================================================
+   TOOL 1 — PHOTO / SIGNATURE COMPRESSOR
+=================================================================== */
+(function () {
+  const uploadArea = document.getElementById('uploadArea');
+  const fileInput = document.getElementById('fileInput');
+  const fileInfo = document.getElementById('fileInfo');
+  const fileNameEl = document.getElementById('fileName');
+  const fileSizeEl = document.getElementById('fileSize');
+  const compressBtn = document.getElementById('compressBtn');
+  const resetBtn = document.getElementById('resetBtn');
+  const progressSection = document.getElementById('progressSection');
+  const progressFill = document.getElementById('progressFill');
+  const statusMessage = document.getElementById('statusMessage');
+  const downloadArea = document.getElementById('downloadArea');
+  const downloadLink = document.getElementById('downloadLink');
+  const downloadDetails = document.getElementById('downloadDetails');
+  const dpiInput = document.getElementById('dpiInput');
+  const widthInput = document.getElementById('widthInput');
+  const heightInput = document.getElementById('heightInput');
+  const targetSizeInput = document.getElementById('targetSizeInput');
+  const qualitySlider = document.getElementById('qualitySlider');
+  const qualityValue = document.getElementById('qualityValue');
+  const pixelGroup = document.getElementById('pixelGroup');
+  const sizeGroup = document.getElementById('sizeGroup');
+  const qualityGroup = document.getElementById('qualityGroup');
+  const resModeRadios = document.querySelectorAll('input[name="resMode"]');
+  const presetButtons = document.getElementById('presetButtons');
+
+  const previewSection = document.getElementById('previewSection');
+  const previewOriginalImg = document.getElementById('previewOriginalImg');
+  const previewOriginalSize = document.getElementById('previewOriginalSize');
+  const previewOriginalDim = document.getElementById('previewOriginalDim');
+  const previewCompressedImg = document.getElementById('previewCompressedImg');
+  const previewCompressedPlaceholder = document.getElementById('previewCompressedPlaceholder');
+  const previewCompressedSize = document.getElementById('previewCompressedSize');
+  const previewCompressedDim = document.getElementById('previewCompressedDim');
+  const previewCompressedBadge = document.getElementById('previewCompressedBadge');
+
+  let currentFile = null;
+  let originalW = 0, originalH = 0;
+  let imageLoaded = false;
+  let imageElement = null;
+  let currentFileName = '';
+  let originalObjectURL = null;
+  let compressedObjectURL = null;
+
+  qualitySlider.addEventListener('input', () => {
+    qualityValue.textContent = Math.round(qualitySlider.value * 100) + '%';
+  });
+
+  function updateResolutionMode() {
+    const mode = document.querySelector('input[name="resMode"]:checked').value;
+    if (mode === 'pixel') {
+      pixelGroup.style.display = 'block';
+      sizeGroup.style.display = 'none';
+      qualityGroup.style.display = 'block';
+    } else {
+      pixelGroup.style.display = 'none';
+      sizeGroup.style.display = 'block';
+      qualityGroup.style.display = 'block';
+    }
+  }
+  resModeRadios.forEach(r => r.addEventListener('change', updateResolutionMode));
+  updateResolutionMode();
+
+  function revokePreviewURLs() {
+    if (originalObjectURL) { URL.revokeObjectURL(originalObjectURL); originalObjectURL = null; }
+    if (compressedObjectURL) { URL.revokeObjectURL(compressedObjectURL); compressedObjectURL = null; }
+  }
+
+  function resetPreviewCompressed() {
+    previewCompressedImg.style.display = 'none';
+    previewCompressedImg.src = '';
+    previewCompressedPlaceholder.style.display = 'block';
+    previewCompressedSize.textContent = '— KB';
+    previewCompressedDim.textContent = '— × — px';
+    previewCompressedBadge.innerHTML = '';
+  }
+
+  function resetAll() {
+    revokePreviewURLs();
+    currentFile = null;
+    imageLoaded = false;
+    imageElement = null;
+    currentFileName = '';
+    fileInput.value = '';
+    fileInfo.classList.remove('visible');
+    previewSection.classList.remove('visible');
+    compressBtn.classList.remove('processing', 'success', 'error');
+    compressBtn.textContent = '✨ Compress & Resize';
+    compressBtn.disabled = true;
+    downloadArea.classList.remove('visible');
+    progressSection.classList.remove('visible');
+    progressFill.style.width = '0%';
+    statusMessage.textContent = '';
+    dpiInput.value = 300;
+    widthInput.value = 709;
+    heightInput.value = 236;
+    targetSizeInput.value = 20;
+    qualitySlider.value = 0.7;
+    qualityValue.textContent = '70%';
+    document.querySelector('input[name="resMode"][value="pixel"]').checked = true;
+    uploadArea.classList.remove('file-selected', 'drag-active');
+    updateResolutionMode();
+    resetPreviewCompressed();
+    document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
+  }
+
+  function loadImage(file) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = e => {
+        const img = new Image();
+        img.onload = () => resolve(img);
+        img.onerror = () => reject(new Error('Could not load image'));
+        img.src = e.target.result;
+      };
+      reader.onerror = reject;
+      reader.readAsDataURL(file);
+    });
+  }
+
+  async function handleFileSelect(file) {
+    if (!file) return;
+    if (!file.type.startsWith('image/')) { alert('Please select an image file.'); return; }
+    if (file.size > 20 * 1024 * 1024) { alert('File too large. Max 20MB.'); return; }
+
+    revokePreviewURLs();
+    downloadArea.classList.remove('visible');
+    progressSection.classList.remove('visible');
+    progressFill.style.width = '0%';
+    statusMessage.textContent = '';
+    resetPreviewCompressed();
+
+    currentFile = file;
+    currentFileName = file.name;
+
+    fileNameEl.textContent = file.name;
+    fileSizeEl.textContent = fmtSize(file.size);
+    fileInfo.classList.add('visible');
+
+    try {
+      const img = await loadImage(file);
+      imageElement = img;
+      originalW = img.width;
+      originalH = img.height;
+      imageLoaded = true;
+      compressBtn.disabled = false;
+
+      originalObjectURL = URL.createObjectURL(file);
+      previewOriginalImg.src = originalObjectURL;
+      previewOriginalSize.textContent = fmtSize(file.size);
+      previewOriginalDim.textContent = `${originalW} × ${originalH} px`;
+
+      previewSection.classList.add('visible');
+      pulseSuccess(uploadArea);
+    } catch (err) {
+      console.error(err);
+      alert('Error reading image file.');
+      resetAll();
+    }
+  }
+
+  wireDropZone(uploadArea, fileInput, files => {
+    const f = files[0];
+    if (f) handleFileSelect(f);
+  });
+
+  resetBtn.addEventListener('click', resetAll);
+
+  presetButtons.addEventListener('click', e => {
+    const btn = e.target.closest('.preset-btn');
+    if (!btn) return;
+    document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    if (btn.dataset.dpi) dpiInput.value = btn.dataset.dpi;
+    if (btn.dataset.width) widthInput.value = btn.dataset.width;
+    if (btn.dataset.height) heightInput.value = btn.dataset.height;
+    if (btn.dataset.size) targetSizeInput.value = btn.dataset.size;
+    document.querySelector('input[name="resMode"][value="pixel"]').checked = true;
+    updateResolutionMode();
+  });
+
+  function canvasToBlob(canvas, type, quality) {
+    return new Promise(resolve => canvas.toBlob(resolve, type, quality));
+  }
+
+  function updateCompressedPreview(blob, width, height) {
+    if (compressedObjectURL) URL.revokeObjectURL(compressedObjectURL);
+    compressedObjectURL = URL.createObjectURL(blob);
+    previewCompressedImg.src = compressedObjectURL;
+    previewCompressedImg.style.display = 'block';
+    previewCompressedPlaceholder.style.display = 'none';
+    previewCompressedSize.textContent = fmtSize(blob.size);
+    previewCompressedDim.textContent = `${width} × ${height} px`;
+
+    if (currentFile) {
+      const saved = currentFile.size - blob.size;
+      const pct = Math.round((saved / currentFile.size) * 100);
+      if (pct > 0) previewCompressedBadge.innerHTML = `<span class="preview-badge saved">−${pct}% smaller</span>`;
+      else if (pct < 0) previewCompressedBadge.innerHTML = `<span class="preview-badge grew">+${Math.abs(pct)}% larger</span>`;
+      else previewCompressedBadge.innerHTML = `<span class="preview-badge optimal">≈ same size</span>`;
+    }
+  }
+
+  async function compressImage() {
+    if (!imageLoaded || !imageElement) { alert('Please select a valid image first.'); return; }
+
+    compressBtn.classList.add('processing');
+    compressBtn.disabled = true;
+    compressBtn.classList.remove('success', 'error');
+    downloadArea.classList.remove('visible');
+    progressSection.classList.add('visible');
+    progressFill.style.width = '10%';
+    statusMessage.textContent = 'Analyzing image…';
+
+    const mode = document.querySelector('input[name="resMode"]:checked').value;
+    const dpi = parseFloat(dpiInput.value) || 300;
+    const useTargetSize = (mode === 'size');
+    const quality = parseFloat(qualitySlider.value);
+
+    let targetWidth, targetHeight;
+
+    if (!useTargetSize) {
+      targetWidth = parseInt(widthInput.value, 10) || 200;
+      targetHeight = parseInt(heightInput.value, 10) || 200;
+    } else {
+      targetWidth = originalW;
+      targetHeight = originalH;
+      if (targetWidth > 2000) {
+        const r = 2000 / targetWidth;
+        targetWidth = 2000;
+        targetHeight = Math.round(originalH * r);
+      }
+    }
+
+    targetWidth = Math.min(5000, Math.max(10, Math.round(targetWidth)));
+    targetHeight = Math.min(5000, Math.max(10, Math.round(targetHeight)));
+
+    await new Promise(r => setTimeout(r, 250));
+    progressFill.style.width = '30%';
+    statusMessage.textContent = 'Resizing & compressing…';
+
+    const canvas = document.createElement('canvas');
+    canvas.width = targetWidth;
+    canvas.height = targetHeight;
+    const ctx = canvas.getContext('2d');
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = 'high';
+    ctx.drawImage(imageElement, 0, 0, targetWidth, targetHeight);
+
+    const outputType = 'image/jpeg';
+
+    if (useTargetSize) {
+      const targetKB = parseFloat(targetSizeInput.value) || 20;
+      const targetBytes = targetKB * 1024;
+      const minAcceptable = targetBytes * 0.95;
+
+      let bestBlob = null;
+      let bestQuality = 0.5;
+      statusMessage.textContent = 'Tuning compression…';
+
+      const qualities = [0.95,0.92,0.9,0.87,0.85,0.82,0.8,0.77,0.75,0.72,0.7,0.67,0.65,0.62,0.6,0.57,0.55,0.52,0.5,0.47,0.45,0.42,0.4,0.35,0.3,0.25,0.2,0.15,0.1];
+
+      for (let i = 0; i < qualities.length; i++) {
+        const q = qualities[i];
+        const blob = await canvasToBlob(canvas, outputType, q);
+        if (!blob) continue;
+        progressFill.style.width = `${30 + Math.floor(((i + 1) / qualities.length) * 45)}%`;
+
+        if (blob.size <= targetBytes && blob.size >= minAcceptable) {
+          bestBlob = blob; bestQuality = q;
+          break;
+        } else if (blob.size <= targetBytes) {
+          if (!bestBlob || blob.size > bestBlob.size) { bestBlob = blob; bestQuality = q; }
+        }
+      }
+
+      if (!bestBlob) {
+        // Reduce dimensions
+        let scale = 0.85;
+        for (let attempt = 0; attempt < 5; attempt++) {
+          const nw = Math.round(targetWidth * scale);
+          const nh = Math.round(targetHeight * scale);
+          canvas.width = nw; canvas.height = nh;
+          ctx.imageSmoothingEnabled = true;
+          ctx.imageSmoothingQuality = 'high';
+          ctx.drawImage(imageElement, 0, 0, nw, nh);
+          for (const q of [0.7, 0.5, 0.3]) {
+            const blob = await canvasToBlob(canvas, outputType, q);
+            if (blob && blob.size <= targetBytes) {
+              bestBlob = blob;
+              targetWidth = nw;
+              targetHeight = nh;
+              break;
+            }
+          }
+          if (bestBlob) break;
+          scale *= 0.85;
+        }
+      }
+
+      if (!bestBlob) {
+        compressBtn.classList.remove('processing');
+        compressBtn.classList.add('error');
+        compressBtn.disabled = false;
+        compressBtn.textContent = '✨ Compress & Resize';
+        setTimeout(() => compressBtn.classList.remove('error'), 900);
+        progressSection.classList.remove('visible');
+        alert(`Could not compress to ${targetKB} KB. Try a larger target or smaller dimensions.`);
+        return;
+      }
+
+      progressFill.style.width = '90%';
+      statusMessage.textContent = 'Finalizing…';
+
+      const url = URL.createObjectURL(bestBlob);
+      downloadLink.href = url;
+      downloadLink.download = `compressed_${currentFileName.replace(/\.[^/.]+$/, '')}.jpg`;
+      const pct = Math.round((bestBlob.size / targetBytes) * 100);
+      downloadDetails.textContent = `Size: ${fmtSize(bestBlob.size)} (${pct}% of target) · ${targetWidth}×${targetHeight} px · DPI: ${dpi}`;
+
+      updateCompressedPreview(bestBlob, targetWidth, targetHeight);
+      downloadArea.classList.add('visible');
+      progressFill.style.width = '100%';
+      statusMessage.textContent = 'Done!';
+      compressBtn.classList.remove('processing');
+      compressBtn.classList.add('success');
+      compressBtn.disabled = false;
+      compressBtn.textContent = '✨ Compress & Resize';
+      setTimeout(() => compressBtn.classList.remove('success'), 2000);
+      launchConfetti(downloadArea);
+      return;
+    }
+
+    // Pixel mode
+    const blob = await canvasToBlob(canvas, outputType, quality);
+    if (!blob) {
+      compressBtn.classList.remove('processing');
+      compressBtn.classList.add('error');
+      compressBtn.disabled = false;
+      compressBtn.textContent = '✨ Compress & Resize';
+      setTimeout(() => compressBtn.classList.remove('error'), 900);
+      progressSection.classList.remove('visible');
+      alert('Compression failed. Try again.');
+      return;
+    }
+
+    progressFill.style.width = '90%';
+    statusMessage.textContent = 'Finalizing…';
+
+    const url = URL.createObjectURL(blob);
+    downloadLink.href = url;
+    downloadLink.download = `compressed_${currentFileName.replace(/\.[^/.]+$/, '')}.jpg`;
+    downloadDetails.textContent = `Size: ${fmtSize(blob.size)} · ${targetWidth}×${targetHeight} px · DPI: ${dpi}`;
+
+    updateCompressedPreview(blob, targetWidth, targetHeight);
+    downloadArea.classList.add('visible');
+    progressFill.style.width = '100%';
+    statusMessage.textContent = 'Done!';
+    compressBtn.classList.remove('processing');
+    compressBtn.classList.add('success');
+    compressBtn.disabled = false;
+    compressBtn.textContent = '✨ Compress & Resize';
+    setTimeout(() => compressBtn.classList.remove('success'), 2000);
+    launchConfetti(downloadArea);
+  }
+
+  compressBtn.addEventListener('click', compressImage);
+  resetAll();
+})();
+
+/* ===================================================================
+   TOOL 2 — PDF → JPG / PNG
+=================================================================== */
+(function () {
+  const area = document.getElementById('pdfUploadArea');
+  const input = document.getElementById('pdfInput');
+  const fileInfo = document.getElementById('pdfFileInfo');
+  const fileNameEl = document.getElementById('pdfFileName');
+  const fileSizeEl = document.getElementById('pdfFileSize');
+  const settings = document.getElementById('pdfSettings');
+  const dpiSelect = document.getElementById('pdfDpiSelect');
+  const pagesInput = document.getElementById('pdfPagesInput');
+  const qualityRng = document.getElementById('pdfQualitySlider');
+  const qualityLbl = document.getElementById('pdfQualityValue');
+  const convertBtn = document.getElementById('pdfConvertBtn');
+  const resetBtn = document.getElementById('pdfResetBtn');
+  const progSec = document.getElementById('pdfProgressSection');
+  const progFill = document.getElementById('pdfProgressFill');
+  const statusMsg = document.getElementById('pdfStatusMessage');
+  const doneArea = document.getElementById('pdfDownloadArea');
+  const doneDetails = document.getElementById('pdfDoneDetails');
+  const zipBtn = document.getElementById('pdfZipBtn');
+  const resultsGrid = document.getElementById('pdfResults');
+
+  let pdfFile = null;
+  let results = [];
+  let zipUrl = null;
+
+  qualityRng.addEventListener('input', () => {
+    qualityLbl.textContent = Math.round(qualityRng.value * 100) + '%';
+  });
+
+  function clearResults() {
+    results.forEach(r => URL.revokeObjectURL(r.url));
+    results = [];
+    resultsGrid.innerHTML = '';
+    if (zipUrl) { URL.revokeObjectURL(zipUrl); zipUrl = null; }
+  }
+
+  function resetTool() {
+    clearResults();
+    pdfFile = null;
+    input.value = '';
+    fileInfo.classList.remove('visible');
+    settings.style.display = 'none';
+    doneArea.classList.remove('visible');
+    progSec.classList.remove('visible');
+    progFill.style.width = '0%';
+    statusMsg.textContent = '';
+    convertBtn.disabled = true;
+    convertBtn.classList.remove('processing', 'success', 'error');
+    convertBtn.textContent = '🔄 Convert PDF to Images';
+    pagesInput.value = '';
+    dpiSelect.value = '150';
+    qualityRng.value = '0.9';
+    qualityLbl.textContent = '90%';
+    document.querySelector('input[name="pdfFmt"][value="image/jpeg"]').checked = true;
+    area.classList.remove('file-selected', 'drag-active');
+  }
+
+  wireDropZone(area, input, files => {
+    const file = files[0];
+    if (!file) return;
+    const isPdf = file.type === 'application/pdf' || /\.pdf$/i.test(file.name);
+    if (!isPdf) { alert('Please choose a PDF file.'); return; }
+    if (file.size > 50 * 1024 * 1024) { alert('PDF too large. Max 50 MB.'); return; }
+
+    clearResults();
+    doneArea.classList.remove('visible');
+    progSec.classList.remove('visible');
+
+    pdfFile = file;
+    fileNameEl.textContent = file.name;
+    fileSizeEl.textContent = fmtSize(file.size);
+    fileInfo.classList.add('visible');
+    settings.style.display = 'grid';
+    convertBtn.disabled = false;
+    pulseSuccess(area);
+  });
+
+  resetBtn.addEventListener('click', resetTool);
+
+  function parsePageRange(str, total) {
+    const all = [];
+    for (let i = 1; i <= total; i++) all.push(i);
+    if (!str || !str.trim()) return all;
+    const set = new Set();
+    str.split(',').forEach(part => {
+      part = part.trim();
+      if (!part) return;
+      const m = part.match(/^(\d+)\s*-\s*(\d+)$/);
+      if (m) {
+        let a = parseInt(m[1], 10), b = parseInt(m[2], 10);
+        if (a > b) [a, b] = [b, a];
+        for (let i = a; i <= b; i++) if (i >= 1 && i <= total) set.add(i);
+      } else if (/^\d+$/.test(part)) {
+        const n = parseInt(part, 10);
+        if (n >= 1 && n <= total) set.add(n);
+      }
+    });
+    const out = Array.from(set).sort((a, b) => a - b);
+    return out.length ? out : all;
+  }
+
+  async function ensurePdfJs() {
+    if (!window.pdfjsLib) await loadScript(CDN.pdfjs);
+    if (window.pdfjsLib && window.pdfjsLib.GlobalWorkerOptions) {
+      window.pdfjsLib.GlobalWorkerOptions.workerSrc = CDN.pdfjsWorker;
+    }
+    if (!window.pdfjsLib) throw new Error('PDF engine unavailable');
+  }
+
+  convertBtn.addEventListener('click', async () => {
+    if (!pdfFile) return;
+
+    convertBtn.classList.add('processing');
+    convertBtn.disabled = true;
+    convertBtn.classList.remove('success', 'error');
+    doneArea.classList.remove('visible');
+    clearResults();
+    progSec.classList.add('visible');
+    progFill.style.width = '5%';
+    statusMsg.textContent = 'Loading PDF engine…';
+
+    try {
+      await ensurePdfJs();
+
+      statusMsg.textContent = 'Reading PDF…';
+      progFill.style.width = '12%';
+
+      const buffer = await pdfFile.arrayBuffer();
+      const pdf = await window.pdfjsLib.getDocument({ data: buffer }).promise;
+      const total = pdf.numPages;
+      const pages = parsePageRange(pagesInput.value, total);
+
+      const dpi = parseFloat(dpiSelect.value) || 150;
+      const scale = dpi / 72;
+      const mime = document.querySelector('input[name="pdfFmt"]:checked').value;
+      const isJpeg = mime === 'image/jpeg';
+      const quality = parseFloat(qualityRng.value) || 0.9;
+      const ext = isJpeg ? 'jpg' : 'png';
+      const baseName = pdfFile.name.replace(/\.pdf$/i, '');
+
+      let totalBytes = 0;
+
+      for (let i = 0; i < pages.length; i++) {
+        const pageNo = pages[i];
+        statusMsg.textContent = `Rendering page ${pageNo} of ${total}…`;
+        progFill.style.width = (12 + (i / pages.length) * 78) + '%';
+
+        const page = await pdf.getPage(pageNo);
+        const viewport = page.getViewport({ scale });
+
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.max(1, Math.floor(viewport.width));
+        canvas.height = Math.max(1, Math.floor(viewport.height));
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        await page.render({ canvasContext: ctx, viewport }).promise;
+
+        const blob = await new Promise(res => canvas.toBlob(res, mime, isJpeg ? quality : undefined));
+        if (!blob) continue;
+
+        const url = URL.createObjectURL(blob);
+        const name = `${baseName}-page-${String(pageNo).padStart(2, '0')}.${ext}`;
+        results.push({ name, blob, url });
+        totalBytes += blob.size;
+
+        resultsGrid.appendChild(makeResultCard({
+          title: `Page ${pageNo}`,
+          meta: `${fmtSize(blob.size)} · ${canvas.width}×${canvas.height} px`,
+          previewUrl: url,
+          downloadUrl: url,
+          downloadName: name
+        }));
+
+        await new Promise(r => setTimeout(r, 0));
+      }
+
+      if (!results.length) throw new Error('No pages could be converted.');
+
+      progFill.style.width = '100%';
+      statusMsg.textContent = 'Done!';
+      doneDetails.textContent = `${results.length} image${results.length > 1 ? 's' : ''} · ${fmtSize(totalBytes)} total · ${dpi} DPI · ${isJpeg ? 'JPG' : 'PNG'}`;
+      doneArea.classList.add('visible');
+      convertBtn.classList.remove('processing');
+      convertBtn.classList.add('success');
+      convertBtn.textContent = '🔄 Convert PDF to Images';
+      convertBtn.disabled = false;
+      launchConfetti(doneArea);
+      setTimeout(() => convertBtn.classList.remove('success'), 2000);
+
+    } catch (err) {
+      console.error(err);
+      convertBtn.classList.remove('processing');
+      convertBtn.classList.add('error');
+      convertBtn.disabled = false;
+      convertBtn.textContent = '🔄 Convert PDF to Images';
+      setTimeout(() => convertBtn.classList.remove('error'), 900);
+      statusMsg.textContent = 'Error: ' + (err?.message || 'conversion failed');
+      alert('Could not convert this PDF. ' + (err?.message || '') + '\n\nTip: make sure you are online the first time.');
+    }
+  });
+
+  zipBtn.addEventListener('click', async () => {
+    if (!results.length) return;
+    const original = zipBtn.textContent;
+    zipBtn.disabled = true;
+    zipBtn.textContent = 'Preparing ZIP…';
+    try {
+      await loadScript(CDN.jszip);
+      const zip = new window.JSZip();
+      results.forEach(r => zip.file(r.name, r.blob));
+      const blob = await zip.generateAsync(
+        { type: 'blob', compression: 'DEFLATE', compressionOptions: { level: 1 } },
+        meta => { zipBtn.textContent = 'Zipping… ' + Math.round(meta.percent) + '%'; }
+      );
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'pdf-pages.zip';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 15000);
+    } catch (e) {
+      console.error(e);
+      alert('Could not create the ZIP file.');
+    } finally {
+      zipBtn.disabled = false;
+      zipBtn.textContent = original;
+    }
+  });
+
+  resetTool();
+})();
+
+/* ===================================================================
+   TOOL 3 — JPG / PNG → PDF
+=================================================================== */
+(function () {
+  const area = document.getElementById('imgPdfUploadArea');
+  const input = document.getElementById('imgPdfInput');
+  const list = document.getElementById('imgPdfList');
+  const settings = document.getElementById('imgPdfSettings');
+  const pageSizeSel = document.getElementById('pdfPageSize');
+  const orientSel = document.getElementById('pdfOrientation');
+  const marginSel = document.getElementById('pdfMargin');
+  const qualSel = document.getElementById('pdfImgQuality');
+  const buildBtn = document.getElementById('imgPdfBuildBtn');
+  const clearBtn = document.getElementById('imgPdfClearBtn');
+  const progSec = document.getElementById('imgPdfProgressSection');
+  const progFill = document.getElementById('imgPdfProgressFill');
+  const statusMsg = document.getElementById('imgPdfStatusMessage');
+  const doneArea = document.getElementById('imgPdfDownloadArea');
+  const doneDetails = document.getElementById('imgPdfDoneDetails');
+  const downloadLnk = document.getElementById('imgPdfDownloadLink');
+
+  let items = [];
+  let pdfUrl = null;
+  let uid = 0;
+
+  const PAGE_SIZES = {
+    a4: [210, 297],
+    a5: [148, 210],
+    letter: [215.9, 279.4]
+  };
+
+  function updateUI() {
+    list.innerHTML = '';
+
+    if (!items.length) {
+      const note = document.createElement('div');
+      note.className = 'empty-note';
+      note.textContent = 'No images added yet — drop some files above to get started.';
+      list.appendChild(note);
+      settings.style.display = 'none';
+      buildBtn.disabled = true;
+      return;
+    }
+
+    settings.style.display = 'grid';
+    buildBtn.disabled = false;
+
+    items.forEach((it, idx) => {
+      const card = document.createElement('div');
+      card.className = 'thumb-item';
+
+      const idxBadge = document.createElement('div');
+      idxBadge.className = 't-index';
+      idxBadge.textContent = String(idx + 1);
+
+      const img = document.createElement('img');
+      img.src = it.thumb;
+      img.alt = it.name;
+
+      const nm = document.createElement('div');
+      nm.className = 't-name';
+      nm.textContent = it.name;
+
+      const actions = document.createElement('div');
+      actions.className = 't-actions';
+
+      const upBtn = document.createElement('button');
+      upBtn.type = 'button';
+      upBtn.textContent = '▲';
+      upBtn.title = 'Move up';
+      upBtn.disabled = idx === 0;
+      upBtn.addEventListener('click', () => {
+        [items[idx - 1], items[idx]] = [items[idx], items[idx - 1]];
+        updateUI();
+      });
+
+      const downBtn = document.createElement('button');
+      downBtn.type = 'button';
+      downBtn.textContent = '▼';
+      downBtn.title = 'Move down';
+      downBtn.disabled = idx === items.length - 1;
+      downBtn.addEventListener('click', () => {
+        [items[idx + 1], items[idx]] = [items[idx], items[idx + 1]];
+        updateUI();
+      });
+
+      const delBtn = document.createElement('button');
+      delBtn.type = 'button';
+      delBtn.className = 'del';
+      delBtn.textContent = '✕';
+      delBtn.title = 'Remove';
+      delBtn.addEventListener('click', () => {
+        items.splice(idx, 1);
+        updateUI();
+      });
+
+      actions.append(upBtn, downBtn, delBtn);
+      card.append(idxBadge, img, nm, actions);
+      list.appendChild(card);
+    });
+  }
+
+  function resetTool() {
+    items = [];
+    if (pdfUrl) { URL.revokeObjectURL(pdfUrl); pdfUrl = null; }
+    input.value = '';
+    doneArea.classList.remove('visible');
+    progSec.classList.remove('visible');
+    progFill.style.width = '0%';
+    statusMsg.textContent = '';
+    buildBtn.classList.remove('processing', 'success', 'error');
+    buildBtn.textContent = '📄 Create PDF';
+    updateUI();
+  }
+
+  wireDropZone(area, input, async files => {
+    const images = files.filter(f => f.type.indexOf('image/') === 0);
+    if (!images.length) { alert('Please choose image files.'); return; }
+    if (images.length !== files.length) alert('Some files were skipped (not images).');
+
+    statusMsg.textContent = 'Reading images…';
+    progSec.classList.add('visible');
+    progFill.style.width = '10%';
+
+    for (let i = 0; i < images.length; i++) {
+      const file = images[i];
+      if (file.size > 20 * 1024 * 1024) continue;
+      try {
+        const loaded = await loadImageFile(file);
+        const img = loaded.img;
+        const w = img.naturalWidth || img.width;
+        const h = img.naturalHeight || img.height;
+
+        const maxT = 240;
+        const sc = Math.min(1, maxT / Math.max(w, h));
+        const tw = Math.max(1, Math.round(w * sc));
+        const th = Math.max(1, Math.round(h * sc));
+        const tc = document.createElement('canvas');
+        tc.width = tw; tc.height = th;
+        const tctx = tc.getContext('2d');
+        tctx.fillStyle = '#ffffff';
+        tctx.fillRect(0, 0, tw, th);
+        tctx.drawImage(img, 0, 0, tw, th);
+        const thumb = tc.toDataURL('image/jpeg', 0.75);
+
+        URL.revokeObjectURL(loaded.url);
+
+        items.push({ id: ++uid, file, name: file.name, width: w, height: h, thumb });
+      } catch (e) {
+        console.warn('Skipping', file.name, e);
+      }
+      progFill.style.width = (10 + ((i + 1) / images.length) * 80) + '%';
+    }
+
+    progFill.style.width = '100%';
+    statusMsg.textContent = `${items.length} image${items.length === 1 ? '' : 's'} ready`;
+    setTimeout(() => progSec.classList.remove('visible'), 900);
+
+    pulseSuccess(area);
+    updateUI();
+  });
+
+  clearBtn.addEventListener('click', resetTool);
+
+  async function imageToJpegDataUrl(file, maxDim, quality) {
+    const loaded = await loadImageFile(file);
+    const img = loaded.img;
+    let w = img.naturalWidth || img.width;
+    let h = img.naturalHeight || img.height;
+    if (maxDim && Math.max(w, h) > maxDim) {
+      const r = maxDim / Math.max(w, h);
+      w = Math.max(1, Math.round(w * r));
+      h = Math.max(1, Math.round(h * r));
+    }
+    const c = document.createElement('canvas');
+    c.width = w; c.height = h;
+    const ctx = c.getContext('2d');
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, w, h);
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = 'high';
+    ctx.drawImage(img, 0, 0, w, h);
+    URL.revokeObjectURL(loaded.url);
+    return { dataUrl: c.toDataURL('image/jpeg', quality), width: w, height: h };
+  }
+
+  buildBtn.addEventListener('click', async () => {
+    if (!items.length) return;
+
+    buildBtn.classList.add('processing');
+    buildBtn.disabled = true;
+    buildBtn.classList.remove('success', 'error');
+    doneArea.classList.remove('visible');
+    progSec.classList.add('visible');
+    progFill.style.width = '5%';
+    statusMsg.textContent = 'Loading PDF engine…';
+
+    try {
+      await loadScript(CDN.jspdf);
+      if (!window.jspdf || !window.jspdf.jsPDF) throw new Error('PDF library unavailable');
+      const { jsPDF } = window.jspdf;
+
+      const pageSizeKey = pageSizeSel.value;
+      const orientation = orientSel.value;
+      const margin = parseFloat(marginSel.value) || 0;
+      const maxDim = parseInt(qualSel.value, 10) || 0;
+      const imgQuality = 0.92;
+
+      let doc = null;
+      let totalBytes = 0;
+
+      for (let i = 0; i < items.length; i++) {
+        const it = items[i];
+        statusMsg.textContent = `Adding image ${i + 1} of ${items.length}…`;
+        progFill.style.width = (5 + (i / items.length) * 88) + '%';
+
+        const prepared = await imageToJpegDataUrl(it.file, maxDim, imgQuality);
+
+        let pw, ph;
+        if (pageSizeKey === 'fit') {
+          pw = Math.max(20, prepared.width * 25.4 / 96);
+          ph = Math.max(20, prepared.height * 25.4 / 96);
+        } else {
+          const base = PAGE_SIZES[pageSizeKey] || PAGE_SIZES.a4;
+          let landscape;
+          if (orientation === 'auto') landscape = prepared.width > prepared.height;
+          else landscape = (orientation === 'landscape');
+          pw = landscape ? base[1] : base[0];
+          ph = landscape ? base[0] : base[1];
+        }
+
+        const orient = pw > ph ? 'landscape' : 'portrait';
+
+        if (!doc) {
+          doc = new jsPDF({ unit: 'mm', format: [pw, ph], orientation: orient, compress: true });
+        } else {
+          doc.addPage([pw, ph], orient);
+        }
+
+        const pageW = doc.internal.pageSize.getWidth();
+        const pageH = doc.internal.pageSize.getHeight();
+        const m = pageSizeKey === 'fit' ? 0 : margin;
+        const availW = Math.max(1, pageW - m * 2);
+        const availH = Math.max(1, pageH - m * 2);
+
+        const ar = prepared.width / prepared.height;
+        let w = availW;
+        let h = w / ar;
+        if (h > availH) { h = availH; w = h * ar; }
+
+        const x = (pageW - w) / 2;
+        const y = (pageH - h) / 2;
+
+        doc.addImage(prepared.dataUrl, 'JPEG', x, y, w, h, undefined, 'FAST');
+        await new Promise(r => setTimeout(r, 0));
+      }
+
+      statusMsg.textContent = 'Finalizing PDF…';
+      progFill.style.width = '96%';
+
+      const blob = doc.output('blob');
+      totalBytes = blob.size;
+
+      if (pdfUrl) URL.revokeObjectURL(pdfUrl);
+      pdfUrl = URL.createObjectURL(blob);
+      downloadLnk.href = pdfUrl;
+      downloadLnk.download = 'compressed4gov-images.pdf';
+
+      doneDetails.textContent = `${items.length} page${items.length > 1 ? 's' : ''} · ${fmtSize(totalBytes)} · ${pageSizeKey === 'fit' ? 'fitted' : pageSizeKey.toUpperCase() + ' · ' + orientation}`;
+
+      progFill.style.width = '100%';
+      statusMsg.textContent = 'Done!';
+      doneArea.classList.add('visible');
+      buildBtn.classList.remove('processing');
+      buildBtn.classList.add('success');
+      buildBtn.disabled = false;
+      buildBtn.textContent = '📄 Create PDF';
+      launchConfetti(doneArea);
+      setTimeout(() => buildBtn.classList.remove('success'), 2000);
+
+    } catch (err) {
+      console.error(err);
+      buildBtn.classList.remove('processing');
+      buildBtn.classList.add('error');
+      buildBtn.disabled = false;
+      buildBtn.textContent = '📄 Create PDF';
+      setTimeout(() => buildBtn.classList.remove('error'), 900);
+      statusMsg.textContent = 'Error: ' + (err?.message || 'could not build PDF');
+      alert('Could not create the PDF. ' + (err?.message || '') + '\n\nTip: make sure you are online the first time.');
+    }
+  });
+
+  resetTool();
+})();
+
+/* ===================================================================
+   TOOL 4 — IMAGE FORMAT CONVERTER
+=================================================================== */
+(function () {
+  const area = document.getElementById('convUploadArea');
+  const input = document.getElementById('convInput');
+  const fileInfo = document.getElementById('convFileInfo');
+  const countEl = document.getElementById('convCount');
+  const totalSizeEl = document.getElementById('convTotalSize');
+  const settings = document.getElementById('convSettings');
+  const fmtSel = document.getElementById('convFormat');
+  const maxDimSel = document.getElementById('convMaxDim');
+  const qualRng = document.getElementById('convQuality');
+  const qualLbl = document.getElementById('convQualityValue');
+  const convBtn = document.getElementById('convBtn');
+  const clearBtn = document.getElementById('convClearBtn');
+  const progSec = document.getElementById('convProgressSection');
+  const progFill = document.getElementById('convProgressFill');
+  const statusMsg = document.getElementById('convStatusMessage');
+  const doneArea = document.getElementById('convDownloadArea');
+  const doneDetails = document.getElementById('convDoneDetails');
+  const zipBtn = document.getElementById('convZipBtn');
+  const resultsGrid = document.getElementById('convResults');
+
+  let files = [];
+  let outputs = [];
+
+  qualRng.addEventListener('input', () => {
+    qualLbl.textContent = Math.round(qualRng.value * 100) + '%';
+  });
+
+  function clearOutputs() {
+    outputs.forEach(o => URL.revokeObjectURL(o.url));
+    outputs = [];
+    resultsGrid.innerHTML = '';
+  }
+
+  function resetTool() {
+    files = [];
+    input.value = '';
+    clearOutputs();
+    fileInfo.classList.remove('visible');
+    settings.style.display = 'none';
+    doneArea.classList.remove('visible');
+    progSec.classList.remove('visible');
+    progFill.style.width = '0%';
+    statusMsg.textContent = '';
+    convBtn.disabled = true;
+    convBtn.classList.remove('processing', 'success', 'error');
+    convBtn.textContent = '🔄 Convert Images';
+    area.classList.remove('file-selected', 'drag-active');
+  }
+
+  wireDropZone(area, input, selected => {
+    const imgs = selected.filter(f => f.type.indexOf('image/') === 0);
+    if (!imgs.length) { alert('Please choose image files.'); return; }
+
+    files = files.concat(imgs.filter(f => f.size <= 20 * 1024 * 1024));
+
+    const total = files.reduce((a, f) => a + f.size, 0);
+    countEl.textContent = `${files.length} image${files.length === 1 ? '' : 's'} selected`;
+    totalSizeEl.textContent = fmtSize(total);
+    fileInfo.classList.add('visible');
+    settings.style.display = 'grid';
+    convBtn.disabled = files.length === 0;
+
+    pulseSuccess(area);
+  });
+
+  clearBtn.addEventListener('click', resetTool);
+
+  const EXT_MAP = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp' };
+
+  convBtn.addEventListener('click', async () => {
+    if (!files.length) return;
+
+    convBtn.classList.add('processing');
+    convBtn.disabled = true;
+    convBtn.classList.remove('success', 'error');
+    doneArea.classList.remove('visible');
+    clearOutputs();
+
+    progSec.classList.add('visible');
+    progFill.style.width = '5%';
+    statusMsg.textContent = 'Converting…';
+
+    const targetType = fmtSel.value;
+    const maxDim = parseInt(maxDimSel.value, 10) || 0;
+    const quality = parseFloat(qualRng.value) || 0.9;
+    const ext = EXT_MAP[targetType] || 'jpg';
+    const needsFlatten = (targetType === 'image/jpeg');
+    let totalOut = 0;
+
+    try {
+      for (let i = 0; i < files.length; i++) {
+        const file = files[i];
+        statusMsg.textContent = `Converting ${i + 1} of ${files.length}…`;
+        progFill.style.width = (5 + ((i + 1) / files.length) * 90) + '%';
+
+        let loaded;
+        try {
+          loaded = await loadImageFile(file);
+        } catch (e) {
+          console.warn('Skipping', file.name);
+          continue;
+        }
+
+        const img = loaded.img;
+        let w = img.naturalWidth || img.width;
+        let h = img.naturalHeight || img.height;
+
+        if (maxDim && Math.max(w, h) > maxDim) {
+          const r = maxDim / Math.max(w, h);
+          w = Math.max(1, Math.round(w * r));
+          h = Math.max(1, Math.round(h * r));
+        }
+
+        const canvas = document.createElement('canvas');
+        canvas.width = w; canvas.height = h;
+        const ctx = canvas.getContext('2d');
+        if (needsFlatten) {
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, w, h);
+        }
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = 'high';
+        ctx.drawImage(img, 0, 0, w, h);
+        URL.revokeObjectURL(loaded.url);
+
+        const blob = await new Promise(res => canvas.toBlob(res, targetType, targetType === 'image/png' ? undefined : quality));
+        if (!blob) continue;
+
+        let finalExt = ext;
+        if (blob.type && blob.type !== targetType) {
+          finalExt = blob.type === 'image/png' ? 'png' : 'jpg';
+        }
+
+        const baseName = file.name.replace(/\.[^/.]+$/, '');
+        const outName = `${baseName}.${finalExt}`;
+        const url = URL.createObjectURL(blob);
+
+        outputs.push({ name: outName, blob, url });
+        totalOut += blob.size;
+
+        resultsGrid.appendChild(makeResultCard({
+          title: outName,
+          meta: `${fmtSize(blob.size)} · ${w}×${h} px`,
+          previewUrl: url,
+          downloadUrl: url,
+          downloadName: outName
+        }));
+
+        await new Promise(r => setTimeout(r, 0));
+      }
+
+      if (!outputs.length) throw new Error('No images could be converted.');
+
+      progFill.style.width = '100%';
+      statusMsg.textContent = 'Done!';
+      doneDetails.textContent = `${outputs.length} file${outputs.length > 1 ? 's' : ''} converted · ${fmtSize(totalOut)} total`;
+      doneArea.classList.add('visible');
+      convBtn.classList.remove('processing');
+      convBtn.classList.add('success');
+      convBtn.textContent = '🔄 Convert Images';
+      convBtn.disabled = false;
+      launchConfetti(doneArea);
+      setTimeout(() => convBtn.classList.remove('success'), 2000);
+
+    } catch (err) {
+      console.error(err);
+      convBtn.classList.remove('processing');
+      convBtn.classList.add('error');
+      convBtn.disabled = false;
+      convBtn.textContent = '🔄 Convert Images';
+      setTimeout(() => convBtn.classList.remove('error'), 900);
+      statusMsg.textContent = 'Error: ' + (err?.message || 'conversion failed');
+      alert('Conversion failed. ' + (err?.message || ''));
+    }
+  });
+
+  zipBtn.addEventListener('click', async () => {
+    if (!outputs.length) return;
+    const original = zipBtn.textContent;
+    zipBtn.disabled = true;
+    zipBtn.textContent = 'Preparing ZIP…';
+    try {
+      await loadScript(CDN.jszip);
+      const zip = new window.JSZip();
+      outputs.forEach(o => zip.file(o.name, o.blob));
+      const blob = await zip.generateAsync(
+        { type: 'blob', compression: 'DEFLATE', compressionOptions: { level: 1 } },
+        meta => { zipBtn.textContent = 'Zipping… ' + Math.round(meta.percent) + '%'; }
+      );
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'converted-images.zip';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 15000);
+    } catch (e) {
+      console.error(e);
+      alert('Could not create the ZIP file.');
+    } finally {
+      zipBtn.disabled = false;
+      zipBtn.textContent = original;
+    }
+  });
+
+  resetTool();
+})();
+
+/* ===================================================================
+   TOOL 5 — PDF COMPRESSOR
+   Rasterizes pages with PDF.js and rebuilds an optimized PDF with jsPDF.
+=================================================================== */
+(function () {
+  const uploadArea = document.getElementById('pdfCompressUpload');
+  const input = document.getElementById('pdfCompressInput');
+  const fileInfo = document.getElementById('pdfCompressFileInfo');
+  const fileName = document.getElementById('pdfCompressFileName');
+  const originalSize = document.getElementById('pdfCompressOriginalSize');
+  const dpiInput = document.getElementById('pdfCompressDpi');
+  const qualityInput = document.getElementById('pdfCompressQuality');
+  const qualityValue = document.getElementById('pdfCompressQualityValue');
+  const pagesInput = document.getElementById('pdfCompressPages');
+  const compressBtn = document.getElementById('pdfCompressBtn');
+  const resetBtn = document.getElementById('pdfCompressReset');
+  const progress = document.getElementById('pdfCompressProgress');
+  const progressFill = document.getElementById('pdfCompressProgressFill');
+  const status = document.getElementById('pdfCompressStatus');
+  const result = document.getElementById('pdfCompressResult');
+  const stats = document.getElementById('pdfCompressStats');
+  const download = document.getElementById('pdfCompressDownload');
+
+  let selectedFile = null;
+  let outputUrl = null;
+
+  qualityInput.addEventListener('input', () => {
+    qualityValue.textContent = qualityInput.value + '%';
+  });
+
+  function setProgress(percent, message) {
+    progress.classList.add('visible');
+    progressFill.style.width = Math.max(0, Math.min(100, percent)) + '%';
+    status.textContent = message;
+  }
+
+  function reset() {
+    selectedFile = null;
+    input.value = '';
+    fileInfo.classList.remove('visible');
+    fileName.textContent = '';
+    originalSize.textContent = '';
+    compressBtn.disabled = true;
+    compressBtn.classList.remove('processing', 'success', 'error');
+    compressBtn.textContent = '🗜️ Compress PDF';
+    progress.classList.remove('visible');
+    progressFill.style.width = '0%';
+    result.classList.remove('visible');
+    stats.textContent = '';
+    download.removeAttribute('href');
+    if (outputUrl) {
+      URL.revokeObjectURL(outputUrl);
+      outputUrl = null;
+    }
+  }
+
+  function acceptFiles(files) {
+    const file = files && files[0];
+    if (!file) return;
+    if (file.type !== 'application/pdf' && !/\.pdf$/i.test(file.name)) {
+      alert('Please select a PDF file.');
+      return;
+    }
+    if (file.size > 100 * 1024 * 1024) {
+      alert('Please select a PDF smaller than 100 MB.');
+      return;
+    }
+    reset();
+    selectedFile = file;
+    fileName.textContent = file.name;
+    originalSize.textContent = fmtSize(file.size);
+    fileInfo.classList.add('visible');
+    compressBtn.disabled = false;
+  }
+
+  wireDropZone(uploadArea, input, acceptFiles);
+
+  function parsePageSelection(text, totalPages) {
+    if (!text.trim()) return Array.from({ length: totalPages }, (_, i) => i + 1);
+    const pages = new Set();
+    for (const rawPart of text.split(',')) {
+      const part = rawPart.trim();
+      if (!part) continue;
+      const match = part.match(/^(\d+)(?:\s*-\s*(\d+))?$/);
+      if (!match) throw new Error('Invalid page selection. Use a format like 1-3,5,8-10.');
+      const start = Number(match[1]);
+      const end = match[2] ? Number(match[2]) : start;
+      if (start < 1 || end < start || end > totalPages) {
+        throw new Error('Page selection must be between 1 and ' + totalPages + '.');
+      }
+      for (let page = start; page <= end; page++) pages.add(page);
+    }
+    if (!pages.size) throw new Error('Enter at least one valid page number.');
+    return Array.from(pages).sort((a, b) => a - b);
+  }
+
+  compressBtn.addEventListener('click', async () => {
+    if (!selectedFile) return;
+    compressBtn.disabled = true;
+    compressBtn.classList.remove('success', 'error');
+    compressBtn.classList.add('processing');
+    compressBtn.textContent = 'Compressing…';
+    result.classList.remove('visible');
+    if (outputUrl) {
+      URL.revokeObjectURL(outputUrl);
+      outputUrl = null;
+    }
+
+    try {
+      setProgress(3, 'Loading PDF tools…');
+      await Promise.all([loadScript(CDN.pdfjs), loadScript(CDN.jspdf)]);
+      if (!window.pdfjsLib || !window.jspdf || !window.jspdf.jsPDF) {
+        throw new Error('PDF compression libraries could not be initialized. Please refresh and try again.');
+      }
+
+      const bytes = new Uint8Array(await selectedFile.arrayBuffer());
+      let pdf;
+      try {
+        pdf = await window.pdfjsLib.getDocument({ data: bytes }).promise;
+      } catch (err) {
+        throw new Error('Could not open this PDF. It may be damaged or password-protected.');
+      }
+
+      const pages = parsePageSelection(pagesInput.value, pdf.numPages);
+      const dpi = Number(dpiInput.value);
+      const quality = Number(qualityInput.value) / 100;
+      const { jsPDF } = window.jspdf;
+      let output = null;
+
+      for (let i = 0; i < pages.length; i++) {
+        const pageNumber = pages[i];
+        setProgress(5 + (i / pages.length) * 90, 'Compressing page ' + pageNumber + ' of ' + pages.length + '…');
+
+        const page = await pdf.getPage(pageNumber);
+        const baseViewport = page.getViewport({ scale: 1 });
+        const viewport = page.getViewport({ scale: dpi / 72 });
+        const canvas = document.createElement('canvas');
+        const context = canvas.getContext('2d', { alpha: false });
+        if (!context) throw new Error('Your browser could not create a rendering canvas.');
+
+        canvas.width = Math.ceil(viewport.width);
+        canvas.height = Math.ceil(viewport.height);
+        context.fillStyle = '#ffffff';
+        context.fillRect(0, 0, canvas.width, canvas.height);
+
+        await page.render({ canvasContext: context, viewport }).promise;
+        const imageData = canvas.toDataURL('image/jpeg', quality);
+        const pageWidthPt = baseViewport.width;
+        const pageHeightPt = baseViewport.height;
+
+        if (!output) {
+          output = new jsPDF({
+            orientation: pageWidthPt > pageHeightPt ? 'landscape' : 'portrait',
+            unit: 'pt',
+            format: [pageWidthPt, pageHeightPt],
+            compress: true
+          });
+        } else {
+          output.addPage([pageWidthPt, pageHeightPt], pageWidthPt > pageHeightPt ? 'landscape' : 'portrait');
+        }
+
+        output.addImage(imageData, 'JPEG', 0, 0, pageWidthPt, pageHeightPt, undefined, 'FAST');
+        canvas.width = 1;
+        canvas.height = 1;
+        page.cleanup();
+      }
+
+      setProgress(97, 'Building compressed PDF…');
+      const blob = output.output('blob');
+      outputUrl = URL.createObjectURL(blob);
+      const baseName = selectedFile.name.replace(/\.pdf$/i, '') || 'document';
+      download.href = outputUrl;
+      download.download = baseName + '-compressed.pdf';
+
+      const saved = selectedFile.size - blob.size;
+      const percent = selectedFile.size ? (saved / selectedFile.size) * 100 : 0;
+      const comparison = saved >= 0
+        ? 'Reduced by ' + percent.toFixed(1) + '% (' + fmtSize(saved) + ' saved).'
+        : 'The new PDF is ' + Math.abs(percent).toFixed(1) + '% larger (' + fmtSize(-saved) + ' extra). Try a lower DPI or quality.';
+      stats.textContent = 'Original: ' + fmtSize(selectedFile.size) + ' · Compressed: ' + fmtSize(blob.size) + ' · ' + comparison;
+      setProgress(100, 'Compression complete!');
+      result.classList.add('visible');
+      launchConfetti(result);
+      compressBtn.classList.remove('processing');
+      compressBtn.classList.add('success');
+      compressBtn.textContent = '✓ Compressed';
+    } catch (error) {
+      console.error('PDF compression error:', error);
+      setProgress(0, error.message || 'Compression failed. Please try another PDF.');
+      compressBtn.classList.remove('processing');
+      compressBtn.classList.add('error');
+      compressBtn.textContent = 'Compression failed';
+    } finally {
+      compressBtn.disabled = false;
+    }
+  });
+
+  resetBtn.addEventListener('click', reset);
+})();
+
+</script>
+</body>
+</html>
